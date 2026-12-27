@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-chalk: #F5F3EF;
+  --color-paper: #FFFFFF;
+  --color-stone-line: #DDD9D0;
+  --color-stone-soft: #EBE8E1;
+  --color-obsidian: #111214;
+  --color-graphite: #1C1E22;
+  --color-ash: #595B60;
+  --color-muted-ink: #717378;
+  --color-glacial: #1E4D6B;
+  --color-glacial-soft: #DCE8F0;
+  --color-signal: #E5481E;
+  --color-signal-dark: #C63B15;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F5F3EF;
+    color: #111214;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+  }
+}
+
+/* Subtle horizontal marquee strip */
+@keyframes klyvanta-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: klyvanta-marquee 38s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* Fine architectural grain overlay for tactile warmth */
+.surface-hairline-grid {
+  background-image:
+    linear-gradient(to right, rgba(17, 18, 20, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 18, 20, 0.045) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+
+.surface-hairline-dark {
+  background-image:
+    linear-gradient(to right, rgba(245, 243, 239, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 243, 239, 0.06) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+
+/* Precision range slider for the horizontal thermostat scrubber */
+input[type="range"].thermostat-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2px;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].thermostat-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 18px;
+  width: 18px;
+  border-radius: 2px;
+  background: #111214;
+  border: 2px solid #F5F3EF;
+  box-shadow: 0 0 0 1px #111214;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+input[type="range"].thermostat-range::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+  background: #E5481E;
+  box-shadow: 0 0 0 1px #E5481E;
+}
+
+input[type="range"].thermostat-range::-moz-range-thumb {
+  height: 18px;
+  width: 18px;
+  border-radius: 2px;
+  background: #111214;
+  border: 2px solid #F5F3EF;
+  box-shadow: 0 0 0 1px #111214;
+}
+
+/* Editorial underline input */
+.spec-input {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #B9B4A8;
+  padding: 12px 0;
+  font-size: 0.95rem;
+  color: #111214;
+  transition: border-color 0.2s ease;
+  border-radius: 0;
+}
+
+.spec-input:focus {
+  outline: none;
+  border-bottom-color: #111214;
+}
+
+.spec-input::placeholder {
+  color: #8A8780;
+}

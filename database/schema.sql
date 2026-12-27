@@ -1,0 +1,190 @@
+-- Klyvanta Solution Pvt Ltd - MySQL 8+ Database Schema
+-- Data strictly sourced from https://klyvantasolutionpvtltd.com/
+
+CREATE DATABASE IF NOT EXISTS klyvanta_hvac
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+USE klyvanta_hvac;
+
+CREATE TABLE IF NOT EXISTS company_profile (
+  id TINYINT UNSIGNED NOT NULL PRIMARY KEY,
+  name VARCHAR(150) NOT NULL,
+  legal_name VARCHAR(180) NOT NULL,
+  tagline VARCHAR(255) NOT NULL,
+  motto VARCHAR(255) NOT NULL,
+  registration_note VARCHAR(255) NOT NULL,
+  hero_heading VARCHAR(255) NOT NULL,
+  hero_subheading TEXT NOT NULL,
+  about_heading VARCHAR(255) NOT NULL,
+  about_paragraph_1 TEXT NOT NULL,
+  about_paragraph_2 TEXT NOT NULL,
+  footer_summary TEXT NOT NULL,
+  address TEXT NOT NULL,
+  email VARCHAR(160) NOT NULL,
+  working_hours VARCHAR(120) NOT NULL,
+  whatsapp_url VARCHAR(500) NOT NULL,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS company_phones (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  display_number VARCHAR(40) NOT NULL,
+  tel_href VARCHAR(40) NOT NULL,
+  is_primary BOOLEAN NOT NULL DEFAULT FALSE,
+  sort_order SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  UNIQUE KEY uq_company_phones_href (tel_href)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS company_pillars (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  slug VARCHAR(60) NOT NULL UNIQUE,
+  title VARCHAR(100) NOT NULL,
+  description TEXT NOT NULL,
+  sort_order SMALLINT UNSIGNED NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS services (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  slug VARCHAR(80) NOT NULL UNIQUE,
+  title VARCHAR(120) NOT NULL,
+  category VARCHAR(80) NOT NULL,
+  short_description TEXT NOT NULL,
+  icon_name VARCHAR(40) NOT NULL,
+  image_url VARCHAR(255) NULL,
+  featured_on_home BOOLEAN NOT NULL DEFAULT FALSE,
+  inquiry_option VARCHAR(100) NOT NULL,
+  sort_order SMALLINT UNSIGNED NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS service_catalog_items (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  group_name ENUM('footer_service', 'amc_plan') NOT NULL,
+  label VARCHAR(180) NOT NULL,
+  sort_order SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  UNIQUE KEY uq_catalog_group_label (group_name, label)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS stats (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  slug VARCHAR(60) NOT NULL UNIQUE,
+  metric_value INT UNSIGNED NOT NULL,
+  suffix VARCHAR(10) NOT NULL,
+  label VARCHAR(100) NOT NULL,
+  sort_order SMALLINT UNSIGNED NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS why_choose_items (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  slug VARCHAR(60) NOT NULL UNIQUE,
+  title VARCHAR(120) NOT NULL,
+  description TEXT NOT NULL,
+  icon_name VARCHAR(40) NOT NULL,
+  sort_order SMALLINT UNSIGNED NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS process_steps (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  step_number SMALLINT UNSIGNED NOT NULL UNIQUE,
+  title VARCHAR(100) NOT NULL,
+  description TEXT NOT NULL,
+  icon_name VARCHAR(40) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS directors (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  slug VARCHAR(80) NOT NULL UNIQUE,
+  name VARCHAR(120) NOT NULL,
+  role VARCHAR(120) NOT NULL,
+  qualification VARCHAR(255) NOT NULL,
+  bio TEXT NOT NULL,
+  photo_url VARCHAR(255) NOT NULL,
+  sort_order SMALLINT UNSIGNED NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS spaces_served (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  slug VARCHAR(80) NOT NULL UNIQUE,
+  label VARCHAR(120) NOT NULL,
+  icon_name VARCHAR(40) NOT NULL,
+  sort_order SMALLINT UNSIGNED NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS testimonials (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  slug VARCHAR(80) NOT NULL UNIQUE,
+  client_name VARCHAR(120) NOT NULL,
+  location VARCHAR(120) NOT NULL,
+  quote TEXT NOT NULL,
+  avatar_url VARCHAR(255) NOT NULL,
+  sort_order SMALLINT UNSIGNED NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS faqs (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  slug VARCHAR(80) NOT NULL UNIQUE,
+  question VARCHAR(255) NOT NULL,
+  answer TEXT NOT NULL,
+  sort_order SMALLINT UNSIGNED NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS job_openings (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  slug VARCHAR(80) NOT NULL UNIQUE,
+  title VARCHAR(140) NOT NULL,
+  department VARCHAR(100) NOT NULL,
+  location VARCHAR(120) NOT NULL,
+  icon_name VARCHAR(40) NOT NULL,
+  eligibility_heading VARCHAR(120) NOT NULL,
+  eligibility_json JSON NOT NULL,
+  skills_json JSON NOT NULL,
+  experience_note VARCHAR(180) NULL,
+  is_active BOOLEAN NOT NULL DEFAULT TRUE,
+  sort_order SMALLINT UNSIGNED NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS career_benefits (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  benefit_text VARCHAR(255) NOT NULL UNIQUE,
+  sort_order SMALLINT UNSIGNED NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS career_email_subjects (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  subject_line VARCHAR(180) NOT NULL UNIQUE,
+  sort_order SMALLINT UNSIGNED NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- User-submitted operational tables
+CREATE TABLE IF NOT EXISTS quote_enquiries (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  full_name VARCHAR(120) NOT NULL,
+  phone VARCHAR(20) NOT NULL,
+  email VARCHAR(160) NULL,
+  service_required VARCHAR(100) NOT NULL,
+  message TEXT NOT NULL,
+  source_page VARCHAR(80) NOT NULL DEFAULT 'contact',
+  status ENUM('new', 'contacted', 'quoted', 'closed') NOT NULL DEFAULT 'new',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_quote_enquiries_status (status),
+  INDEX idx_quote_enquiries_created (created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS career_applications (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  job_opening_id INT UNSIGNED NULL,
+  role_title VARCHAR(140) NOT NULL,
+  applicant_name VARCHAR(120) NOT NULL,
+  phone VARCHAR(20) NOT NULL,
+  email VARCHAR(160) NOT NULL,
+  experience_summary TEXT NOT NULL,
+  status ENUM('received', 'shortlisted', 'interviewing', 'closed') NOT NULL DEFAULT 'received',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_career_apps_status (status),
+  INDEX idx_career_apps_created (created_at),
+  CONSTRAINT fk_career_apps_job
+    FOREIGN KEY (job_opening_id) REFERENCES job_openings(id)
+    ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
