@@ -127,13 +127,14 @@ export interface SiteDataPayload {
 }
 
 export const QUOTE_SERVICE_OPTIONS = [
+  'MES Services',
+  'GeM Portal Services',
   'Split / window AC',
   'Ductable AC',
   'VRF / VRV system',
   'Chiller',
   'Electrical work',
   'AMC / maintenance',
-  'MES Services',
   'Other',
 ] as const;
 
@@ -188,9 +189,31 @@ export const CANONICAL_SITE_DATA: Omit<SiteDataPayload, 'source'> = {
   ],
   services: [
     {
+      slug: 'mes-services',
+      title: 'MES Services',
+      category: 'Government & Institutional',
+      shortDescription:
+        'Delivering MES Services for the last 6 years, covering air conditioning, HVAC and electrical works.',
+      iconName: 'ShieldCheck',
+      imageUrl: '/images/hvac/mes-services.jpg',
+      featuredOnHome: true,
+      inquiryOption: 'MES Services',
+    },
+    {
+      slug: 'gem-portal-services',
+      title: 'GeM Portal Services',
+      category: 'Government & Institutional',
+      shortDescription:
+        'Working on the GeM Portal for the last 5 years, delivering air conditioning, HVAC and electrical solutions.',
+      iconName: 'BadgeCheck',
+      imageUrl: '/images/hvac/gem-portal.jpg',
+      featuredOnHome: true,
+      inquiryOption: 'GeM Portal Services',
+    },
+    {
       slug: 'split-window-ac',
       title: 'Split and window AC',
-      category: 'Cooling Systems',
+      category: 'Cooling & Heating',
       shortDescription:
         'Supply, installation and relocation of split, window, cassette and tower ACs for homes and offices.',
       iconName: 'Snowflake',
@@ -201,7 +224,7 @@ export const CANONICAL_SITE_DATA: Omit<SiteDataPayload, 'source'> = {
     {
       slug: 'ductable-ac',
       title: 'Ductable AC',
-      category: 'Cooling Systems',
+      category: 'Cooling & Heating',
       shortDescription:
         'Concealed ducted cooling with neat ceiling finish and even air distribution.',
       iconName: 'Building2',
@@ -212,7 +235,7 @@ export const CANONICAL_SITE_DATA: Omit<SiteDataPayload, 'source'> = {
     {
       slug: 'vrf-vrv-systems',
       title: 'VRF / VRV systems',
-      category: 'Cooling Systems',
+      category: 'Cooling & Heating',
       shortDescription:
         'One outdoor unit serving many indoor units. Efficient and flexible for buildings.',
       iconName: 'Fan',
@@ -223,7 +246,7 @@ export const CANONICAL_SITE_DATA: Omit<SiteDataPayload, 'source'> = {
     {
       slug: 'chillers-and-plants',
       title: 'Chillers and plants',
-      category: 'Cooling Systems',
+      category: 'Cooling & Heating',
       shortDescription:
         'Air-cooled and water-cooled chiller systems for commercial and industrial loads.',
       iconName: 'Factory',
@@ -286,19 +309,10 @@ export const CANONICAL_SITE_DATA: Omit<SiteDataPayload, 'source'> = {
       featuredOnHome: false,
       inquiryOption: 'AMC / maintenance',
     },
-    {
-      slug: 'mes-services',
-      title: 'MES Services',
-      category: 'Government & Institutional',
-      shortDescription:
-        'Delivering MES Services for the last 6 years, covering air conditioning, HVAC and electrical works.',
-      iconName: 'ShieldCheck',
-      imageUrl: '/images/hvac/mes-services.jpg',
-      featuredOnHome: true,
-      inquiryOption: 'MES Services',
-    },
   ],
   footerServices: [
+    'MES Services (Last 6 Years)',
+    'GeM Portal Services (Last 5 Years)',
     'Design, Supply & Installation of Residential and Commercial AC',
     'VRV/VRF Air Conditioning Services',
     'Ductable & Split AC Installation',
@@ -307,7 +321,6 @@ export const CANONICAL_SITE_DATA: Omit<SiteDataPayload, 'source'> = {
     'Cold Storage & Deep Freezer Systems',
     'Electrical Work & Wiring',
     'After-Sales HVAC Maintenance & Support',
-    'MES Services (Last 6 Years)',
   ],
   amcPlans: [
     'Annual Maintenance Contract (AMC)',

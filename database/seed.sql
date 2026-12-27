@@ -61,16 +61,17 @@ ON DUPLICATE KEY UPDATE
   sort_order = VALUES(sort_order);
 
 INSERT INTO services (slug, title, category, short_description, icon_name, image_url, featured_on_home, inquiry_option, sort_order) VALUES
-  ('split-window-ac', 'Split and window AC', 'Cooling Systems', 'Supply, installation and relocation of split, window, cassette and tower ACs for homes and offices.', 'Snowflake', '/images/hvac/split-ac-room.jpg', TRUE, 'Split / window AC', 1),
-  ('ductable-ac', 'Ductable AC', 'Cooling Systems', 'Concealed ducted cooling with neat ceiling finish and even air distribution.', 'Building2', '/images/hvac/ductable-ceiling.jpg', TRUE, 'Ductable AC', 2),
-  ('vrf-vrv-systems', 'VRF / VRV systems', 'Cooling Systems', 'One outdoor unit serving many indoor units. Efficient and flexible for buildings.', 'Fan', '/images/hvac/hero-vrf-rooftop.jpg', TRUE, 'VRF / VRV system', 3),
-  ('chillers-and-plants', 'Chillers and plants', 'Cooling Systems', 'Air-cooled and water-cooled chiller systems for commercial and industrial loads.', 'Factory', '/images/hvac/chiller-plant.jpg', TRUE, 'Chiller', 4),
-  ('ventilation-fresh-air', 'Ventilation and fresh air', 'Air Quality & Cold Chain', 'Basement, kitchen and exhaust ventilation for healthy, safe indoor air.', 'Wind', '/images/hvac/hero-commercial.jpg', TRUE, 'Other', 5),
-  ('air-purifiers-clean-rooms', 'Air purifiers and clean rooms', 'Air Quality & Cold Chain', 'Improve indoor air quality with duct-mounted purification and clean-air rooms.', 'ShieldCheck', '/images/hvac/ductable-ceiling.jpg', TRUE, 'Other', 6),
-  ('cold-storage', 'Cold storage', 'Air Quality & Cold Chain', 'Design and installation of cold rooms and deep-freeze systems.', 'ThermometerSnowflake', '/images/hvac/cold-storage.jpg', FALSE, 'Other', 7),
-  ('electrical-work', 'Electrical work', 'Electrical & Maintenance', 'Wiring, panels, power supply for AC loads and complete electrical installation.', 'Zap', '/images/hvac/electrical-work.jpg', FALSE, 'Electrical work', 8),
-  ('amc-and-repair', 'AMC and repair', 'Electrical & Maintenance', 'Annual maintenance, gas refilling, breakdown repair and spare parts support.', 'Wrench', '/images/hvac/amc-repair.jpg', FALSE, 'AMC / maintenance', 9),
-  ('mes-services', 'MES Services', 'Government & Institutional', 'Delivering MES Services for the last 6 years, covering air conditioning, HVAC and electrical works.', 'ShieldCheck', '/images/hvac/mes-services.jpg', TRUE, 'MES Services', 10)
+  ('mes-services', 'MES Services', 'Government & Institutional', 'Delivering MES Services for the last 6 years, covering air conditioning, HVAC and electrical works.', 'ShieldCheck', '/images/hvac/mes-services.jpg', TRUE, 'MES Services', 1),
+  ('gem-portal-services', 'GeM Portal Services', 'Government & Institutional', 'Working on the GeM Portal for the last 5 years, delivering air conditioning, HVAC and electrical solutions.', 'BadgeCheck', '/images/hvac/gem-portal.jpg', TRUE, 'GeM Portal Services', 2),
+  ('split-window-ac', 'Split and window AC', 'Cooling & Heating', 'Supply, installation and relocation of split, window, cassette and tower ACs for homes and offices.', 'Snowflake', '/images/hvac/split-ac-room.jpg', TRUE, 'Split / window AC', 3),
+  ('ductable-ac', 'Ductable AC', 'Cooling & Heating', 'Concealed ducted cooling with neat ceiling finish and even air distribution.', 'Building2', '/images/hvac/ductable-ceiling.jpg', TRUE, 'Ductable AC', 4),
+  ('vrf-vrv-systems', 'VRF / VRV systems', 'Cooling & Heating', 'One outdoor unit serving many indoor units. Efficient and flexible for buildings.', 'Fan', '/images/hvac/hero-vrf-rooftop.jpg', TRUE, 'VRF / VRV system', 5),
+  ('chillers-and-plants', 'Chillers and plants', 'Cooling & Heating', 'Air-cooled and water-cooled chiller systems for commercial and industrial loads.', 'Factory', '/images/hvac/chiller-plant.jpg', TRUE, 'Chiller', 6),
+  ('ventilation-fresh-air', 'Ventilation and fresh air', 'Air Quality & Cold Chain', 'Basement, kitchen and exhaust ventilation for healthy, safe indoor air.', 'Wind', '/images/hvac/hero-commercial.jpg', TRUE, 'Other', 7),
+  ('air-purifiers-clean-rooms', 'Air purifiers and clean rooms', 'Air Quality & Cold Chain', 'Improve indoor air quality with duct-mounted purification and clean-air rooms.', 'ShieldCheck', '/images/hvac/ductable-ceiling.jpg', TRUE, 'Other', 8),
+  ('cold-storage', 'Cold storage', 'Air Quality & Cold Chain', 'Design and installation of cold rooms and deep-freeze systems.', 'ThermometerSnowflake', '/images/hvac/cold-storage.jpg', FALSE, 'Other', 9),
+  ('electrical-work', 'Electrical work', 'Electrical & Maintenance', 'Wiring, panels, power supply for AC loads and complete electrical installation.', 'Zap', '/images/hvac/electrical-work.jpg', FALSE, 'Electrical work', 10),
+  ('amc-and-repair', 'AMC and repair', 'Electrical & Maintenance', 'Annual maintenance, gas refilling, breakdown repair and spare parts support.', 'Wrench', '/images/hvac/amc-repair.jpg', FALSE, 'AMC / maintenance', 11)
 ON DUPLICATE KEY UPDATE
   title = VALUES(title),
   category = VALUES(category),
@@ -82,15 +83,16 @@ ON DUPLICATE KEY UPDATE
   sort_order = VALUES(sort_order);
 
 INSERT INTO service_catalog_items (group_name, label, sort_order) VALUES
-  ('footer_service', 'Design, Supply & Installation of Residential and Commercial AC', 1),
-  ('footer_service', 'VRV/VRF Air Conditioning Services', 2),
-  ('footer_service', 'Ductable & Split AC Installation', 3),
-  ('footer_service', 'Chiller Installation & Plant Rooms', 4),
-  ('footer_service', 'Basement & Kitchen Ventilation Systems', 5),
-  ('footer_service', 'Cold Storage & Deep Freezer Systems', 6),
-  ('footer_service', 'Electrical Work & Wiring', 7),
-  ('footer_service', 'After-Sales HVAC Maintenance & Support', 8),
-  ('footer_service', 'MES Services (Last 6 Years)', 9),
+  ('footer_service', 'MES Services (Last 6 Years)', 1),
+  ('footer_service', 'GeM Portal Services (Last 5 Years)', 2),
+  ('footer_service', 'Design, Supply & Installation of Residential and Commercial AC', 3),
+  ('footer_service', 'VRV/VRF Air Conditioning Services', 4),
+  ('footer_service', 'Ductable & Split AC Installation', 5),
+  ('footer_service', 'Chiller Installation & Plant Rooms', 6),
+  ('footer_service', 'Basement & Kitchen Ventilation Systems', 7),
+  ('footer_service', 'Cold Storage & Deep Freezer Systems', 8),
+  ('footer_service', 'Electrical Work & Wiring', 9),
+  ('footer_service', 'After-Sales HVAC Maintenance & Support', 10),
   ('amc_plan', 'Annual Maintenance Contract (AMC)', 1),
   ('amc_plan', 'Comprehensive AMC (CAMC)', 2),
   ('amc_plan', 'Split/Cassette/Tower AC AMC', 3),
