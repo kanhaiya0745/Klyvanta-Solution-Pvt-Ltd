@@ -45,7 +45,7 @@ export function AdminPage() {
       if (err instanceof ApiError) {
         setError(err.message);
       } else {
-        setError('Unable to reach the Express API server. Run `npm run dev` to start backend and frontend.');
+        setError('Unable to reach the API server right now.');
       }
     } finally {
       setLoading(false);
@@ -77,15 +77,15 @@ export function AdminPage() {
   return (
     <>
       <PageHero
-        eyebrow="Node / Express + MySQL"
+        eyebrow="Internal"
         title="Staff Portal"
-        subtitle="Manage quote enquiries and career applications stored in MySQL."
+        subtitle="View and manage customer quote requests and job applications."
         breadcrumb="Staff Portal"
       />
 
-      <section className="bg-[#F5F3EF] py-14">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8">
-          <div className="flex flex-col items-start justify-between gap-4 border border-[#DDD9D0] bg-white p-6 sm:flex-row sm:items-center">
+      <section className="bg-[#FAFAF8] py-12">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#E5E5E0] bg-white p-5 sm:flex-row sm:items-center">
             <div className="flex items-start gap-3">
               {health?.db.connected ? (
                 <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" />
@@ -93,16 +93,15 @@ export function AdminPage() {
                 <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#E5481E]" />
               )}
               <div>
-                <div className="font-mono text-xs font-semibold tracking-wider text-[#111214] uppercase">
+                <div className="text-sm font-semibold text-[#181A1F]">
                   {health?.db.connected
-                    ? `MySQL Connected · ${health.db.database}`
-                    : 'MySQL Not Connected'}
+                    ? `Database Connected (${health.db.database})`
+                    : 'Database Not Connected'}
                 </div>
-                <p className="mt-1 font-mono text-[11px] text-[#595B60]">
+                <p className="mt-0.5 text-xs text-[#52555E]">
                   {health?.db.connected
-                    ? `${health.db.host}:${health.db.port}`
-                    : health?.db.error ??
-                      'Start MySQL locally, configure server/.env, and run `npm run db:init`.'}
+                    ? `Ready to view and update customer submissions.`
+                    : health?.db.error ?? 'Please connect MySQL or Cloudflare D1.'}
                 </p>
               </div>
             </div>
@@ -110,13 +109,13 @@ export function AdminPage() {
             <div className="flex flex-wrap items-center gap-3">
               {health?.adminAuthEnabled && (
                 <div className="relative flex items-center">
-                  <KeyRound className="pointer-events-none absolute left-3 h-3.5 w-3.5 text-[#717378]" />
+                  <KeyRound className="pointer-events-none absolute left-3 h-4 w-4 text-[#6B6F79]" />
                   <input
                     type="password"
                     value={token}
                     onChange={(e) => setToken(e.target.value)}
                     placeholder="Admin Token"
-                    className="border border-[#DDD9D0] bg-[#F5F3EF] py-2 pr-3 pl-8 font-mono text-xs focus:border-[#111214] focus:outline-none"
+                    className="rounded-xl border border-[#D8D8D2] bg-[#FAFAF8] py-2 pr-3 pl-9 text-sm focus:border-[#1E4D6B] focus:outline-none"
                   />
                 </div>
               )}
@@ -124,80 +123,80 @@ export function AdminPage() {
                 type="button"
                 onClick={() => loadData(token)}
                 disabled={loading}
-                className="inline-flex items-center gap-2 bg-[#111214] px-5 py-2.5 font-mono text-[11px] tracking-wider text-[#F5F3EF] uppercase transition hover:bg-[#E5481E] disabled:opacity-60"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#181A1F] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#E5481E] disabled:opacity-60"
               >
-                {loading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <RefreshCw className="h-3.5 w-3.5" />}
+                {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />}
                 Refresh
               </button>
             </div>
           </div>
 
           {error && (
-            <div className="mt-4 border-l-2 border-[#E5481E] bg-[#FDF1ED] p-4 text-sm text-[#5C1907]">
+            <div className="mt-4 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-900">
               {error}
             </div>
           )}
 
-          <div className="mt-8 flex border-b border-[#DDD9D0]">
+          <div className="mt-7 flex gap-2">
             <button
               type="button"
               onClick={() => setTab('enquiries')}
-              className={`border-b-2 px-6 py-3 font-mono text-xs tracking-wider uppercase transition ${
+              className={`rounded-xl px-5 py-2.5 text-sm font-semibold transition ${
                 tab === 'enquiries'
-                  ? 'border-[#E5481E] text-[#111214]'
-                  : 'border-transparent text-[#717378] hover:text-[#111214]'
+                  ? 'bg-[#181A1F] text-white'
+                  : 'border border-[#E5E5E0] bg-white text-[#52555E] hover:text-[#181A1F]'
               }`}
             >
-              Quote Enquiries ({enquiries.length})
+              Quote Requests ({enquiries.length})
             </button>
             <button
               type="button"
               onClick={() => setTab('applications')}
-              className={`border-b-2 px-6 py-3 font-mono text-xs tracking-wider uppercase transition ${
+              className={`rounded-xl px-5 py-2.5 text-sm font-semibold transition ${
                 tab === 'applications'
-                  ? 'border-[#E5481E] text-[#111214]'
-                  : 'border-transparent text-[#717378] hover:text-[#111214]'
+                  ? 'bg-[#181A1F] text-white'
+                  : 'border border-[#E5E5E0] bg-white text-[#52555E] hover:text-[#181A1F]'
               }`}
             >
-              Career Applications ({applications.length})
+              Job Applications ({applications.length})
             </button>
           </div>
 
-          <div className="mt-6 border border-[#DDD9D0] bg-white">
+          <div className="mt-5 overflow-hidden rounded-2xl border border-[#E5E5E0] bg-white">
             {tab === 'enquiries' ? (
               enquiries.length === 0 ? (
-                <p className="p-10 text-center font-mono text-xs text-[#717378] uppercase">
+                <p className="p-10 text-center text-sm text-[#6B6F79]">
                   {health?.db.connected
-                    ? 'No quote enquiries received yet.'
-                    : 'Connect MySQL to view and manage live quote enquiries.'}
+                    ? 'No quote requests received yet.'
+                    : 'Connect the database to view quote requests.'}
                 </p>
               ) : (
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-sm">
-                    <thead className="border-b border-[#DDD9D0] bg-[#F5F3EF] font-mono text-[10.5px] tracking-[0.12em] text-[#595B60] uppercase">
+                    <thead className="border-b border-[#E5E5E0] bg-[#FAFAF8] text-xs font-semibold text-[#52555E]">
                       <tr>
-                        <th className="px-5 py-3.5">Client</th>
+                        <th className="px-5 py-3.5">Customer</th>
                         <th className="px-5 py-3.5">Service</th>
                         <th className="px-5 py-3.5">Message</th>
                         <th className="px-5 py-3.5">Date</th>
                         <th className="px-5 py-3.5">Status</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#DDD9D0]">
+                    <tbody className="divide-y divide-[#E5E5E0]">
                       {enquiries.map((eq) => (
                         <tr key={eq.id} className="align-top">
                           <td className="px-5 py-4">
-                            <div className="font-medium text-[#111214]">{eq.fullName}</div>
-                            <div className="font-mono text-xs text-[#595B60]">{eq.phone}</div>
-                            {eq.email && <div className="text-xs text-[#717378]">{eq.email}</div>}
+                            <div className="font-semibold text-[#181A1F]">{eq.fullName}</div>
+                            <div className="text-xs text-[#52555E]">{eq.phone}</div>
+                            {eq.email && <div className="text-xs text-[#6B6F79]">{eq.email}</div>}
                           </td>
-                          <td className="px-5 py-4 font-mono text-xs text-[#111214]">
+                          <td className="px-5 py-4 text-xs font-medium text-[#181A1F]">
                             {eq.serviceRequired}
                           </td>
-                          <td className="max-w-sm px-5 py-4 text-xs leading-relaxed text-[#45474B]">
+                          <td className="max-w-sm px-5 py-4 text-sm text-[#52555E]">
                             {eq.message}
                           </td>
-                          <td className="px-5 py-4 font-mono text-xs text-[#717378] whitespace-nowrap">
+                          <td className="px-5 py-4 whitespace-nowrap text-xs text-[#6B6F79]">
                             {new Date(eq.createdAt).toLocaleDateString()}
                           </td>
                           <td className="px-5 py-4">
@@ -209,7 +208,7 @@ export function AdminPage() {
                                   e.target.value as QuoteEnquiryRecord['status'],
                                 )
                               }
-                              className="border border-[#DDD9D0] bg-white px-2.5 py-1.5 font-mono text-xs text-[#111214]"
+                              className="rounded-lg border border-[#D8D8D2] bg-white px-2.5 py-1.5 text-xs font-medium text-[#181A1F]"
                             >
                               <option value="new">New</option>
                               <option value="contacted">Contacted</option>
@@ -224,15 +223,15 @@ export function AdminPage() {
                 </div>
               )
             ) : applications.length === 0 ? (
-              <p className="p-10 text-center font-mono text-xs text-[#717378] uppercase">
+              <p className="p-10 text-center text-sm text-[#6B6F79]">
                 {health?.db.connected
-                  ? 'No career applications received yet.'
-                  : 'Connect MySQL to view and manage live career applications.'}
+                  ? 'No job applications received yet.'
+                  : 'Connect the database to view job applications.'}
               </p>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-sm">
-                  <thead className="border-b border-[#DDD9D0] bg-[#F5F3EF] font-mono text-[10.5px] tracking-[0.12em] text-[#595B60] uppercase">
+                  <thead className="border-b border-[#E5E5E0] bg-[#FAFAF8] text-xs font-semibold text-[#52555E]">
                     <tr>
                       <th className="px-5 py-3.5">Applicant</th>
                       <th className="px-5 py-3.5">Role</th>
@@ -241,21 +240,21 @@ export function AdminPage() {
                       <th className="px-5 py-3.5">Status</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#DDD9D0]">
+                  <tbody className="divide-y divide-[#E5E5E0]">
                     {applications.map((app) => (
                       <tr key={app.id} className="align-top">
                         <td className="px-5 py-4">
-                          <div className="font-medium text-[#111214]">{app.applicantName}</div>
-                          <div className="font-mono text-xs text-[#595B60]">{app.phone}</div>
-                          <div className="text-xs text-[#717378]">{app.email}</div>
+                          <div className="font-semibold text-[#181A1F]">{app.applicantName}</div>
+                          <div className="text-xs text-[#52555E]">{app.phone}</div>
+                          <div className="text-xs text-[#6B6F79]">{app.email}</div>
                         </td>
-                        <td className="px-5 py-4 font-mono text-xs text-[#111214]">
+                        <td className="px-5 py-4 text-xs font-medium text-[#181A1F]">
                           {app.roleTitle}
                         </td>
-                        <td className="max-w-sm px-5 py-4 text-xs leading-relaxed text-[#45474B]">
+                        <td className="max-w-sm px-5 py-4 text-sm text-[#52555E]">
                           {app.experienceSummary}
                         </td>
-                        <td className="px-5 py-4 font-mono text-xs text-[#717378] whitespace-nowrap">
+                        <td className="px-5 py-4 whitespace-nowrap text-xs text-[#6B6F79]">
                           {new Date(app.createdAt).toLocaleDateString()}
                         </td>
                         <td className="px-5 py-4">
@@ -267,7 +266,7 @@ export function AdminPage() {
                                 e.target.value as CareerApplicationRecord['status'],
                               )
                             }
-                            className="border border-[#DDD9D0] bg-white px-2.5 py-1.5 font-mono text-xs text-[#111214]"
+                            className="rounded-lg border border-[#D8D8D2] bg-white px-2.5 py-1.5 text-xs font-medium text-[#181A1F]"
                           >
                             <option value="received">Received</option>
                             <option value="shortlisted">Shortlisted</option>

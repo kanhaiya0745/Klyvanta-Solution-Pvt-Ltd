@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, ArrowUpRight, MapPin } from 'lucide-react';
+import { ArrowRight, MapPin, ShieldCheck } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useSiteData } from '../context/SiteDataContext';
@@ -11,20 +11,17 @@ const HERO_MEDIA = [
   {
     id: 'commercial',
     src: '/images/hvac/hero-commercial.jpg',
-    caption: 'Commercial Air Distribution',
-    index: '01',
+    caption: 'Office & Commercial AC',
   },
   {
     id: 'vrf',
     src: '/images/hvac/hero-vrf-rooftop.jpg',
     caption: 'VRF / VRV Systems',
-    index: '02',
   },
   {
     id: 'chiller',
     src: '/images/hvac/chiller-plant.jpg',
     caption: 'Chillers & Plant Rooms',
-    index: '03',
   },
 ];
 
@@ -51,7 +48,7 @@ export function HeroSlider() {
           const reading = await fetchCurrentWeather(pos.coords.latitude, pos.coords.longitude);
           setOutdoorWeather(reading);
         } catch {
-          // leave silent fallback reading
+          // keep default indoor reading
         } finally {
           setLoadingWeather(false);
         }
@@ -61,84 +58,70 @@ export function HeroSlider() {
     );
   };
 
-  // Subtle thermal atmosphere shift based on thermostat scrubber (cool ice tint at 18°C -> neutral warm at 30°C)
   const coolFactor = Math.max(0, Math.min(1, (30 - targetTemp) / 12));
-  const ambientTint = `rgba(30, 77, 107, ${(coolFactor * 0.22).toFixed(3)})`;
+  const ambientTint = `rgba(30, 77, 107, ${(coolFactor * 0.16).toFixed(3)})`;
   const slide = HERO_MEDIA[activeSlide];
 
   return (
-    <section className="relative border-b border-[#DDD9D0] bg-[#F5F3EF]">
-      <div className="mx-auto grid min-h-[calc(100vh-76px)] max-w-[1440px] grid-cols-1 lg:grid-cols-12">
-        {/* Left Editorial Poster Column */}
-        <div className="relative flex flex-col justify-between px-5 pt-12 pb-10 sm:px-8 lg:col-span-7 lg:border-r lg:border-[#DDD9D0] lg:pt-16 lg:pb-12">
-          {/* Top Metadata Line */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#DDD9D0] pb-5">
-            <span className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.14em] text-[#595B60] uppercase">
-              <span className="h-2 w-2 bg-[#E5481E]" />
-              {data.company.registrationNote}
-            </span>
-            <span className="font-mono text-[11px] tracking-[0.12em] text-[#595B60] uppercase">
-              Faridabad, Haryana &middot; 28.41&deg;N
-            </span>
+    <section className="relative border-b border-[#E5E5E0] bg-[#FAFAF8]">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:py-16">
+        {/* Left: Clear, Friendly Headline & Promise */}
+        <div className="lg:col-span-7">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#DCE5EC] bg-[#EBF2F7] px-4 py-1.5 text-xs font-semibold text-[#1E4D6B]">
+            <ShieldCheck className="h-4 w-4 text-[#E5481E]" aria-hidden="true" />
+            <span>{data.company.registrationNote} &middot; Faridabad, Haryana</span>
           </div>
 
-          {/* Monumental Typographic Statement */}
-          <div className="my-12 lg:my-16">
-            <h1 className="font-display text-[clamp(2.7rem,5.4vw,5.2rem)] leading-[0.98] font-medium tracking-[-0.04em] text-[#111214]">
-              <HeroLine delay={0.04}>Complete cooling</HeroLine>
-              <HeroLine delay={0.14}>solutions, designed</HeroLine>
-              <HeroLine delay={0.24}>
-                and installed{' '}
-                <em className="font-serif text-[1.12em] font-normal italic tracking-[-0.01em] text-[#E5481E]">
-                  right.
-                </em>
-              </HeroLine>
-            </h1>
+          <h1 className="mt-6 font-display text-[clamp(2.25rem,4.6vw,3.9rem)] leading-[1.08] font-bold tracking-[-0.03em] text-[#181A1F]">
+            <HeroLine delay={0.04}>Complete AC &amp; cooling</HeroLine>
+            <HeroLine delay={0.12}>solutions, designed and</HeroLine>
+            <HeroLine delay={0.2}>
+              installed <span className="text-[#E5481E]">right.</span>
+            </HeroLine>
+          </h1>
 
-            <motion.p
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.36, ease: LOUVER_EASE }}
-              className="mt-7 max-w-xl text-[15px] leading-[1.68] text-[#45474B] sm:text-base"
+          <motion.p
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.3, ease: LOUVER_EASE }}
+            className="mt-5 max-w-xl text-base leading-relaxed text-[#52555E] sm:text-lg"
+          >
+            {data.company.heroSubheading}
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.4, ease: LOUVER_EASE }}
+            className="mt-8 flex flex-wrap items-center gap-4"
+          >
+            <Link
+              to="/contact"
+              className="group inline-flex items-center gap-2 rounded-xl bg-[#E5481E] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_8px_20px_rgba(229,72,30,0.25)] transition hover:bg-[#C83C16]"
             >
-              {data.company.heroSubheading}
-            </motion.p>
+              <SlideLabel>
+                <span>Get a Free Quote</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </SlideLabel>
+            </Link>
 
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.46, ease: LOUVER_EASE }}
-              className="mt-9 flex flex-wrap items-center gap-5"
+            <Link
+              to="/services"
+              className="inline-flex items-center gap-2 rounded-xl border border-[#D8D8D2] bg-white px-7 py-3.5 text-sm font-semibold text-[#181A1F] transition hover:border-[#181A1F]"
             >
-              <Link
-                to="/contact"
-                className="group inline-flex items-center gap-2.5 bg-[#111214] px-7 py-4 text-sm font-medium text-[#F5F3EF] transition-colors hover:bg-[#E5481E]"
-              >
-                <SlideLabel>
-                  <span>Get a free quote</span>
-                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                </SlideLabel>
-              </Link>
+              <span>View All Services</span>
+            </Link>
+          </motion.div>
 
-              <Link
-                to="/services"
-                className="group inline-flex items-center gap-2 border-b border-[#111214] pb-1 text-sm font-medium text-[#111214] transition hover:border-[#E5481E] hover:text-[#E5481E]"
-              >
-                <span>See our services</span>
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </Link>
-            </motion.div>
-          </div>
-
-          {/* Bottom Interactive Thermostat Scrubber (Minimal Braun/Dieter Rams Inspired) */}
-          <div className="border-t border-[#DDD9D0] pt-6">
-            <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-              <div className="flex items-baseline gap-4">
-                <span className="font-mono text-4xl font-medium tracking-tight text-[#111214] sm:text-5xl">
+          {/* Simple Indoor Comfort Temperature Slider */}
+          <div className="mt-10 rounded-2xl border border-[#E5E5E0] bg-white p-5 shadow-[0_4px_16px_rgba(24,26,31,0.03)]">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex items-center gap-4">
+                <span className="font-display text-3xl font-bold text-[#181A1F] tabular-nums sm:text-4xl">
                   {targetTemp}&deg;C
                 </span>
-                <div className="text-xs leading-snug text-[#595B60]">
-                  <div className="font-medium text-[#111214]">
+                <div className="text-sm leading-snug">
+                  <div className="font-semibold text-[#181A1F]">
                     {outdoorWeather
                       ? `${outdoorWeather.condition} · ${outdoorWeather.temperature}°C outside`
                       : `Cooling to a comfortable ${targetTemp}°C`}
@@ -147,24 +130,23 @@ export function HeroSlider() {
                     type="button"
                     onClick={handleWeatherLookup}
                     disabled={loadingWeather}
-                    className="mt-1 inline-flex items-center gap-1 font-mono text-[10.5px] tracking-wide text-[#1E4D6B] uppercase underline underline-offset-4 transition hover:text-[#E5481E]"
+                    className="mt-0.5 inline-flex items-center gap-1 text-xs font-medium text-[#1E4D6B] underline underline-offset-2 transition hover:text-[#E5481E]"
                   >
-                    <MapPin className="h-3 w-3" />
-                    {loadingWeather ? 'Checking local weather...' : 'Sync local weather'}
+                    <MapPin className="h-3.5 w-3.5" />
+                    {loadingWeather ? 'Checking weather...' : 'Check weather near me'}
                   </button>
                 </div>
               </div>
 
-              <div className="w-full sm:max-w-[260px]">
-                <div className="mb-2 flex justify-between font-mono text-[10px] tracking-[0.12em] text-[#595B60] uppercase">
-                  <span>18&deg; Cool</span>
-                  <span>Comfort Dial</span>
-                  <span>30&deg; Mild</span>
+              <div className="w-full sm:max-w-[230px]">
+                <div className="mb-1.5 flex justify-between text-xs font-medium text-[#6B6F79]">
+                  <span>18&deg;C Cooler</span>
+                  <span>30&deg;C Mild</span>
                 </div>
                 <div className="relative flex h-5 items-center">
-                  <div className="h-[2px] w-full bg-[#D0CCC3]">
+                  <div className="h-1 w-full rounded-full bg-[#E5E5E0]">
                     <div
-                      className="h-full bg-[#E5481E] transition-all duration-150"
+                      className="h-full rounded-full bg-[#E5481E] transition-all duration-150"
                       style={{ width: `${((targetTemp - 18) / 12) * 100}%` }}
                     />
                   </div>
@@ -175,7 +157,7 @@ export function HeroSlider() {
                     step={1}
                     value={targetTemp}
                     onChange={(e) => setTargetTemp(Number(e.target.value))}
-                    aria-label="Adjust target indoor cooling temperature"
+                    aria-label="Preview comfortable indoor cooling temperature"
                     className="thermostat-range absolute inset-0"
                   />
                 </div>
@@ -184,61 +166,53 @@ export function HeroSlider() {
           </div>
         </div>
 
-        {/* Right Architectural Image Curtain Stage */}
-        <div className="relative flex min-h-[420px] flex-col bg-[#111214] lg:col-span-5 lg:min-h-full">
-          <div className="relative flex-1 overflow-hidden">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={slide.id}
-                initial={{ clipPath: 'inset(0% 0% 0% 100%)', scale: 1.06 }}
-                animate={{ clipPath: 'inset(0% 0% 0% 0%)', scale: 1 }}
-                exit={{ clipPath: 'inset(0% 100% 0% 0%)', opacity: 0.7 }}
-                transition={{ duration: 0.85, ease: LOUVER_EASE }}
-                className="absolute inset-0"
-              >
-                <img
+        {/* Right: Clean Full-Color Photo Stage with Smooth Wipe */}
+        <div className="lg:col-span-5">
+          <div className="overflow-hidden rounded-2xl border border-[#E5E5E0] bg-white shadow-[0_14px_36px_rgba(24,26,31,0.08)]">
+            <div className="relative aspect-[4/4.2] w-full overflow-hidden bg-[#181A1F]">
+              <AnimatePresence mode="wait">
+                <motion.img
+                  key={slide.id}
                   src={slide.src}
                   alt={slide.caption}
-                  className="h-full w-full object-cover"
+                  initial={{ clipPath: 'inset(0% 0% 0% 100%)', scale: 1.05 }}
+                  animate={{ clipPath: 'inset(0% 0% 0% 0%)', scale: 1 }}
+                  exit={{ opacity: 0.6 }}
+                  transition={{ duration: 0.75, ease: LOUVER_EASE }}
+                  className="absolute inset-0 h-full w-full object-cover"
                 />
-              </motion.div>
-            </AnimatePresence>
+              </AnimatePresence>
+              <div
+                className="pointer-events-none absolute inset-0 transition-colors duration-300"
+                style={{ backgroundColor: ambientTint }}
+              />
+            </div>
 
-            {/* Live Thermal Atmosphere Wash driven by Thermostat Scrubber */}
-            <div
-              className="pointer-events-none absolute inset-0 transition-colors duration-300"
-              style={{ backgroundColor: ambientTint }}
-            />
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#111214]/75 to-transparent" />
-          </div>
-
-          {/* Slide Selector Strip */}
-          <div className="grid grid-cols-3 divide-x divide-[#F5F3EF]/15 border-t border-[#F5F3EF]/15 bg-[#111214] text-[#F5F3EF]">
-            {HERO_MEDIA.map((item, idx) => {
-              const active = idx === activeSlide;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => setActiveSlide(idx)}
-                  className="relative px-4 py-4 text-left transition hover:bg-white/5"
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="hero-slide-bar"
-                      className="absolute inset-x-0 top-0 h-[2px] bg-[#E5481E]"
-                      transition={{ duration: 0.4, ease: LOUVER_EASE }}
-                    />
-                  )}
-                  <span className={`block font-mono text-[10px] ${active ? 'text-[#E5481E]' : 'text-[#F5F3EF]/45'}`}>
-                    {item.index}
-                  </span>
-                  <span className={`mt-1 block truncate text-xs font-medium ${active ? 'text-white' : 'text-[#F5F3EF]/65'}`}>
-                    {item.caption}
-                  </span>
-                </button>
-              );
-            })}
+            {/* Clean Slide Switcher Tabs */}
+            <div className="grid grid-cols-3 divide-x divide-[#E5E5E0] border-t border-[#E5E5E0] bg-white">
+              {HERO_MEDIA.map((item, idx) => {
+                const active = idx === activeSlide;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setActiveSlide(idx)}
+                    className={`relative px-3 py-3.5 text-center text-xs font-semibold transition ${
+                      active ? 'bg-[#FAFAF8] text-[#181A1F]' : 'text-[#6B6F79] hover:text-[#181A1F]'
+                    }`}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="hero-tab-line"
+                        className="absolute inset-x-0 top-0 h-[2.5px] bg-[#E5481E]"
+                        transition={{ duration: 0.3, ease: LOUVER_EASE }}
+                      />
+                    )}
+                    <span className="line-clamp-1">{item.caption}</span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
       </div>

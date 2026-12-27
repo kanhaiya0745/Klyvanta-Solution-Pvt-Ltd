@@ -1,5 +1,6 @@
+import { ChevronRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { HairlineRule, HeroLine } from './MotionPrimitives';
+import { HeroLine } from './MotionPrimitives';
 
 export function PageHero({
   eyebrow,
@@ -15,39 +16,34 @@ export function PageHero({
   bgImage?: string;
 }) {
   return (
-    <section className="relative overflow-hidden border-b border-[#DDD9D0] bg-[#F5F3EF]">
-      <div className="surface-hairline-grid pointer-events-none absolute inset-0 opacity-70" />
-      <div className="relative mx-auto max-w-[1440px] px-5 pt-14 pb-12 sm:px-8 lg:pt-20 lg:pb-16">
-        <div className="flex flex-wrap items-center justify-between gap-4 font-mono text-[11px] tracking-[0.14em] text-[#595B60] uppercase">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-2">
-            <Link to="/" className="transition hover:text-[#111214]">
-              Home
-            </Link>
-            <span className="text-[#B9B4A8]">/</span>
-            <span className="text-[#111214]">{breadcrumb}</span>
-          </nav>
-          {eyebrow && (
-            <span className="inline-flex items-center gap-2">
-              <span className="h-1.5 w-1.5 bg-[#E5481E]" />
-              {eyebrow}
-            </span>
-          )}
-        </div>
+    <section className="relative overflow-hidden border-b border-[#E5E5E0] bg-[#FAFAF8]">
+      <div className="surface-hairline-grid pointer-events-none absolute inset-0" />
+      <div className="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:py-16">
+        <nav aria-label="Breadcrumb" className="mb-5 flex items-center gap-1.5 text-sm text-[#6B6F79]">
+          <Link to="/" className="transition hover:text-[#181A1F]">
+            Home
+          </Link>
+          <ChevronRight className="h-4 w-4" aria-hidden="true" />
+          <span className="font-medium text-[#181A1F]">{breadcrumb}</span>
+        </nav>
 
-        <HairlineRule className="mt-5 mb-10" />
-
-        <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
-          <div className={bgImage ? 'lg:col-span-8' : 'lg:col-span-9'}>
-            <h1 className="font-display text-[clamp(2.5rem,5.2vw,4.8rem)] leading-[0.98] font-medium tracking-[-0.04em] text-[#111214]">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+          <div className={bgImage ? 'lg:col-span-7' : 'lg:col-span-9'}>
+            {eyebrow && (
+              <span className="mb-3 inline-block rounded-full bg-[#EBF2F7] px-3.5 py-1 text-xs font-semibold text-[#1E4D6B]">
+                {eyebrow}
+              </span>
+            )}
+            <h1 className="font-display text-3xl font-bold tracking-tight text-[#181A1F] sm:text-4xl lg:text-5xl">
               <HeroLine>{title}</HeroLine>
             </h1>
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#45474B] sm:text-lg">
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#52555E] sm:text-lg">
               {subtitle}
             </p>
           </div>
           {bgImage && (
-            <div className="hidden lg:col-span-4 lg:block">
-              <div className="aspect-[16/9] overflow-hidden border border-[#DDD9D0] bg-[#111214]">
+            <div className="hidden lg:col-span-5 lg:block">
+              <div className="aspect-[16/9] overflow-hidden rounded-2xl border border-[#E5E5E0] bg-white shadow-sm">
                 <img src={bgImage} alt="" aria-hidden="true" className="h-full w-full object-cover" />
               </div>
             </div>

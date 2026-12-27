@@ -1,4 +1,4 @@
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { ArchitecturalReveal, MonumentalCounter } from '../components/MotionPrimitives';
 import { PageHero } from '../components/PageHero';
@@ -11,95 +11,90 @@ export function StrengthPage() {
   return (
     <>
       <PageHero
-        eyebrow="Standards & Delivery"
+        eyebrow="People & Process"
         title="Our Strength"
         subtitle="The people, process and standards that back every project."
         breadcrumb="Our Strength"
         bgImage="/images/hvac/chiller-plant.jpg"
       />
 
-      <section className="bg-[#111214] text-[#F5F3EF]">
-        <div className="mx-auto max-w-[1440px]">
-          <div className="grid grid-cols-1 divide-y divide-[#F5F3EF]/16 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
-            {data.stats.map((stat, idx) => (
+      <section className="bg-[#181A1F] text-white">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <div className="grid grid-cols-1 divide-y divide-white/12 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+            {data.stats.map((stat) => (
               <MonumentalCounter
                 key={stat.slug}
                 value={stat.metricValue}
                 suffix={stat.suffix}
                 label={stat.label}
-                index={idx}
               />
             ))}
           </div>
         </div>
       </section>
 
-      <section className="border-b border-[#DDD9D0] bg-white py-20 lg:py-24">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8">
-          <div className="mb-10">
-            <span className="font-mono text-[11px] tracking-[0.16em] text-[#E5481E] uppercase">
-              [ Principles ]
-            </span>
-            <h2 className="mt-2 font-display text-4xl font-medium tracking-[-0.035em] text-[#111214]">
+      <section className="border-b border-[#E5E5E0] bg-white py-18">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <div className="max-w-2xl">
+            <span className="text-sm font-semibold text-[#E5481E]">Why Choose Us</span>
+            <h2 className="mt-1 font-display text-3xl font-bold text-[#181A1F] sm:text-4xl">
               Why choose Klyvanta
             </h2>
+            <p className="mt-2 text-base text-[#52555E]">
+              What you can expect when you work with us.
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 border-t border-l border-[#DDD9D0] md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {data.whyChoose.map((item, idx) => (
               <ArchitecturalReveal
                 key={item.slug}
                 delay={idx * 0.05}
-                className="border-r border-b border-[#DDD9D0] p-8 transition hover:bg-[#F5F3EF]"
+                className="rounded-2xl border border-[#E5E5E0] bg-[#FAFAF8] p-6"
               >
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-[11px] text-[#E5481E]">0{idx + 1}</span>
-                  <DynamicIcon name={item.iconName} className="h-5 w-5 text-[#111214]" />
-                </div>
-                <h3 className="mt-8 font-display text-2xl font-medium text-[#111214]">
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EBF2F7] text-[#1E4D6B]">
+                  <DynamicIcon name={item.iconName} className="h-5 w-5" />
+                </span>
+                <h3 className="mt-4 font-display text-xl font-bold text-[#181A1F]">
                   {item.title}
                 </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#45474B]">{item.description}</p>
+                <p className="mt-2 text-sm leading-relaxed text-[#52555E]">{item.description}</p>
               </ArchitecturalReveal>
             ))}
           </div>
         </div>
       </section>
 
-      <section id="process" className="scroll-mt-24 border-b border-[#DDD9D0] bg-[#F5F3EF] py-20">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8">
-          <span className="font-mono text-[11px] tracking-[0.16em] text-[#595B60] uppercase">
-            [ Process ]
-          </span>
-          <h2 className="mt-2 font-display text-4xl font-medium tracking-[-0.035em] text-[#111214]">
-            How we work
+      <section id="process" className="scroll-mt-24 bg-[#FAFAF8] py-18">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6">
+          <span className="text-sm font-semibold text-[#1E4D6B]">How We Work</span>
+          <h2 className="mt-1 font-display text-3xl font-bold text-[#181A1F] sm:text-4xl">
+            Simple 4-step process
           </h2>
-          <div className="mt-10 divide-y divide-[#DDD9D0] border-y border-[#DDD9D0]">
+          <div className="mt-8 space-y-4">
             {data.processSteps.map((step) => (
               <div
                 key={step.stepNumber}
-                className="grid grid-cols-1 gap-4 py-8 md:grid-cols-12 md:items-center"
+                className="flex flex-col gap-4 rounded-2xl border border-[#E5E5E0] bg-white p-6 sm:flex-row sm:items-center"
               >
-                <span className="font-mono text-sm text-[#E5481E] md:col-span-2">
-                  0{step.stepNumber}
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#181A1F] font-display text-base font-bold text-white">
+                  {step.stepNumber}
                 </span>
-                <h3 className="font-display text-2xl font-medium text-[#111214] md:col-span-4">
-                  {step.title}
-                </h3>
-                <p className="text-sm leading-relaxed text-[#45474B] sm:text-base md:col-span-6">
-                  {step.description}
-                </p>
+                <div>
+                  <h3 className="font-display text-xl font-bold text-[#181A1F]">{step.title}</h3>
+                  <p className="mt-1 text-sm text-[#52555E] sm:text-base">{step.description}</p>
+                </div>
               </div>
             ))}
           </div>
 
-          <div className="mt-12">
+          <div className="mt-10">
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 bg-[#111214] px-8 py-4 text-sm font-medium text-[#F5F3EF] transition hover:bg-[#E5481E]"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#E5481E] px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-[#C83C16]"
             >
-              <span>Get a free quote</span>
-              <ArrowUpRight className="h-4 w-4" />
+              <span>Get a Free Quote</span>
+              <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </div>

@@ -1,4 +1,4 @@
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { ArchitecturalReveal, CurtainFrame } from '../components/MotionPrimitives';
 import { PageHero } from '../components/PageHero';
@@ -11,110 +11,113 @@ export function ProjectsPage() {
   return (
     <>
       <PageHero
-        eyebrow="Spaces & Sectors"
-        title="Projects"
+        eyebrow="Where We Work"
+        title="Projects & Spaces Served"
         subtitle="Homes, offices and industrial sites we have cooled and powered."
         breadcrumb="Projects"
         bgImage="/images/hvac/hero-vrf-rooftop.jpg"
       />
 
-      <section className="border-b border-[#DDD9D0] bg-white py-20">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8">
-          <span className="font-mono text-[11px] tracking-[0.16em] text-[#595B60] uppercase">
-            [ Applications &middot; 08 ]
-          </span>
-          <h2 className="mt-2 font-display text-4xl font-medium tracking-[-0.035em] text-[#111214]">
-            Spaces we cool and power
-          </h2>
+      <section className="border-b border-[#E5E5E0] bg-white py-18">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <div className="max-w-2xl">
+            <span className="text-sm font-semibold text-[#1E4D6B]">Sectors Served</span>
+            <h2 className="mt-1 font-display text-3xl font-bold text-[#181A1F] sm:text-4xl">
+              Spaces we cool and power
+            </h2>
+            <p className="mt-2 text-base text-[#52555E]">
+              We work across residential, commercial and industrial sites.
+            </p>
+          </div>
 
-          <div className="mt-10 grid grid-cols-1 border-t border-l border-[#DDD9D0] sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {data.spacesServed.map((space, idx) => (
               <ArchitecturalReveal
                 key={space.slug}
                 delay={idx * 0.04}
-                className="flex flex-col justify-between border-r border-b border-[#DDD9D0] p-7 transition hover:bg-[#F5F3EF]"
+                className="flex items-center gap-3.5 rounded-2xl border border-[#E5E5E0] bg-[#FAFAF8] p-5"
               >
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-[10.5px] text-[#E5481E]">0{idx + 1}</span>
-                  <DynamicIcon name={space.iconName} className="h-5 w-5 text-[#111214]" />
-                </div>
-                <h3 className="mt-10 font-display text-xl font-medium text-[#111214]">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EBF2F7] text-[#1E4D6B]">
+                  <DynamicIcon name={space.iconName} className="h-5 w-5" />
+                </span>
+                <h3 className="font-display text-base font-semibold text-[#181A1F]">
                   {space.label}
                 </h3>
               </ArchitecturalReveal>
             ))}
           </div>
 
-          {/* Asymmetric Architectural Photo Pairs */}
-          <div className="mt-16 grid grid-cols-1 gap-8 md:grid-cols-2">
-            {data.services.slice(0, 4).map((service, idx) => (
-              <div key={service.slug} className="flex flex-col">
+          <div className="mt-14 grid grid-cols-1 gap-7 md:grid-cols-2">
+            {data.services.slice(0, 4).map((service) => (
+              <div
+                key={service.slug}
+                className="overflow-hidden rounded-2xl border border-[#E5E5E0] bg-[#FAFAF8]"
+              >
                 {service.imageUrl && (
                   <CurtainFrame
                     src={service.imageUrl}
                     alt={service.title}
                     parallax
-                    className="aspect-[16/10] border border-[#DDD9D0]"
+                    className="aspect-[16/10] rounded-none"
                   />
                 )}
-                <div className="mt-4 flex items-baseline justify-between border-b border-[#DDD9D0] pb-3">
-                  <h3 className="font-display text-2xl font-medium text-[#111214]">
+                <div className="p-6">
+                  <span className="text-xs font-semibold text-[#1E4D6B]">{service.category}</span>
+                  <h3 className="mt-1 font-display text-xl font-bold text-[#181A1F]">
                     {service.title}
                   </h3>
-                  <span className="font-mono text-[10.5px] text-[#717378]">0{idx + 1}</span>
+                  <p className="mt-2 text-sm text-[#52555E]">{service.shortDescription}</p>
                 </div>
-                <p className="mt-2.5 text-sm text-[#45474B]">{service.shortDescription}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="bg-[#DCE8F0]/45 py-20">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8">
-          <span className="font-mono text-[11px] tracking-[0.16em] text-[#1E4D6B] uppercase">
-            [ Client Voices ]
-          </span>
-          <h2 className="mt-2 font-display text-3xl font-medium text-[#111214] sm:text-4xl">
-            What clients say
-          </h2>
+      <section className="bg-[#EBF2F7]/65 py-18">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <div className="max-w-2xl">
+            <span className="text-sm font-semibold text-[#1E4D6B]">Customer Reviews</span>
+            <h2 className="mt-1 font-display text-3xl font-bold text-[#181A1F] sm:text-4xl">
+              What our customers say
+            </h2>
+          </div>
 
-          <div className="mt-10 divide-y divide-[#C5D5E0] border-y border-[#C5D5E0]">
-            {data.testimonials.map((t) => (
-              <article
+          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+            {data.testimonials.map((t, idx) => (
+              <ArchitecturalReveal
                 key={t.slug}
-                className="grid grid-cols-1 gap-6 py-10 lg:grid-cols-12 lg:items-center"
+                delay={idx * 0.07}
+                className="flex flex-col rounded-2xl border border-[#D4DFE8] bg-white p-6 shadow-sm"
               >
-                <div className="flex items-center gap-4 lg:col-span-3">
+                <div className="flex items-center gap-3.5">
                   <img
                     src={t.avatarUrl}
                     alt={t.clientName}
                     loading="lazy"
-                    className="h-14 w-14 object-cover grayscale"
+                    className="h-14 w-14 rounded-full object-cover ring-2 ring-[#EBF2F7]"
                   />
                   <div>
-                    <h3 className="font-display text-base font-medium text-[#111214]">
+                    <h3 className="font-display text-base font-bold text-[#181A1F]">
                       {t.clientName}
                     </h3>
-                    <p className="font-mono text-[10.5px] text-[#595B60] uppercase">
-                      {t.location}
-                    </p>
+                    <p className="text-xs text-[#52555E]">{t.location}</p>
                   </div>
                 </div>
-                <blockquote className="font-serif text-2xl italic leading-snug text-[#111214] sm:text-3xl lg:col-span-9">
+                <p className="mt-4 flex-1 text-sm leading-relaxed text-[#52555E] sm:text-base">
                   &ldquo;{t.quote}&rdquo;
-                </blockquote>
-              </article>
+                </p>
+              </ArchitecturalReveal>
             ))}
           </div>
 
-          <div className="mt-12">
+          <div className="mt-10">
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 bg-[#111214] px-8 py-4 text-sm font-medium text-[#F5F3EF] transition hover:bg-[#E5481E]"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#E5481E] px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-[#C83C16]"
             >
-              <span>Get a free quote</span>
-              <ArrowUpRight className="h-4 w-4" />
+              <span>Get a Free Quote</span>
+              <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </div>

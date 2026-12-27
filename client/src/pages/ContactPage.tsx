@@ -1,4 +1,4 @@
-import { ArrowUpRight } from 'lucide-react';
+import { Clock3, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
 import { PageHero } from '../components/PageHero';
 import { QuoteForm } from '../components/QuoteForm';
@@ -12,68 +12,83 @@ export function ContactPage() {
   return (
     <>
       <PageHero
-        eyebrow="Free Site Survey & Quote"
+        eyebrow="Free Site Visit & Quote"
         title="Contact Us"
-        subtitle="Share your requirement and our team will get back to you."
+        subtitle="Call, WhatsApp, or send us a message — we will get back to you quickly."
         breadcrumb="Contact"
       />
 
-      <section className="bg-[#F5F3EF] py-20">
-        <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-14 px-5 sm:px-8 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <span className="font-mono text-[11px] tracking-[0.16em] text-[#E5481E] uppercase">
-              [ Directory ]
-            </span>
-            <h2 className="mt-2 font-display text-3xl font-medium text-[#111214] sm:text-4xl">
-              Get your free quote
+      <section className="bg-[#FAFAF8] py-16">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12">
+          <div className="space-y-4 lg:col-span-5">
+            <h2 className="font-display text-2xl font-bold text-[#181A1F] sm:text-3xl">
+              Reach Us Directly
             </h2>
 
-            <div className="mt-8 divide-y divide-[#DDD9D0] border-y border-[#DDD9D0]">
-              <div className="py-6">
-                <div className="font-mono text-[10.5px] tracking-[0.14em] text-[#717378] uppercase">
-                  Phone
-                </div>
-                <div className="mt-2 flex flex-col gap-1.5 font-mono text-lg text-[#111214]">
-                  {data.company.phones.map((phone) => (
-                    <a
-                      key={phone.telHref}
-                      href={phone.telHref}
-                      className="transition hover:text-[#E5481E]"
-                    >
-                      {phone.displayNumber}
-                    </a>
-                  ))}
+            <div className="rounded-2xl border border-[#E5E5E0] bg-white p-5">
+              <div className="flex items-start gap-3.5">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EBF2F7] text-[#1E4D6B]">
+                  <Phone className="h-5 w-5" />
+                </span>
+                <div>
+                  <div className="text-xs font-semibold text-[#6B6F79]">Phone Numbers</div>
+                  <div className="mt-1.5 flex flex-col gap-1">
+                    {data.company.phones.map((phone) => (
+                      <a
+                        key={phone.telHref}
+                        href={phone.telHref}
+                        className="font-display text-base font-bold text-[#181A1F] transition hover:text-[#E5481E]"
+                      >
+                        {phone.displayNumber}
+                      </a>
+                    ))}
+                  </div>
                 </div>
               </div>
+            </div>
 
-              <div className="py-6">
-                <div className="font-mono text-[10.5px] tracking-[0.14em] text-[#717378] uppercase">
-                  Email
+            <div className="rounded-2xl border border-[#E5E5E0] bg-white p-5">
+              <div className="flex items-start gap-3.5">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EBF2F7] text-[#1E4D6B]">
+                  <Mail className="h-5 w-5" />
+                </span>
+                <div className="min-w-0">
+                  <div className="text-xs font-semibold text-[#6B6F79]">Email</div>
+                  <a
+                    href={`mailto:${data.company.email}`}
+                    className="mt-1 block break-all text-sm font-semibold text-[#181A1F] transition hover:text-[#E5481E]"
+                  >
+                    {data.company.email}
+                  </a>
                 </div>
-                <a
-                  href={`mailto:${data.company.email}`}
-                  className="mt-2 block break-all text-base font-medium text-[#111214] underline underline-offset-4 transition hover:text-[#E5481E]"
-                >
-                  {data.company.email}
-                </a>
               </div>
+            </div>
 
-              <div className="py-6">
-                <div className="font-mono text-[10.5px] tracking-[0.14em] text-[#717378] uppercase">
-                  Address
+            <div className="rounded-2xl border border-[#E5E5E0] bg-white p-5">
+              <div className="flex items-start gap-3.5">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EBF2F7] text-[#E5481E]">
+                  <MapPin className="h-5 w-5" />
+                </span>
+                <div>
+                  <div className="text-xs font-semibold text-[#6B6F79]">Office Address</div>
+                  <p className="mt-1 text-sm leading-relaxed text-[#52555E]">
+                    {data.company.address}
+                  </p>
                 </div>
-                <p className="mt-2 text-sm leading-relaxed text-[#45474B]">
-                  {data.company.address}
-                </p>
               </div>
+            </div>
 
-              <div className="py-6">
-                <div className="font-mono text-[10.5px] tracking-[0.14em] text-[#717378] uppercase">
-                  Working hours
+            <div className="rounded-2xl border border-[#E5E5E0] bg-white p-5">
+              <div className="flex items-start gap-3.5">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EBF2F7] text-[#1E4D6B]">
+                  <Clock3 className="h-5 w-5" />
+                </span>
+                <div>
+                  <div className="text-xs font-semibold text-[#6B6F79]">Working Hours</div>
+                  <p className="mt-1 text-sm font-semibold text-[#181A1F]">
+                    {data.company.workingHours}
+                  </p>
                 </div>
-                <p className="mt-2 font-mono text-sm text-[#111214]">
-                  {data.company.workingHours}
-                </p>
               </div>
             </div>
 
@@ -81,10 +96,10 @@ export function ContactPage() {
               href={data.company.whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-8 inline-flex w-full items-center justify-between bg-[#111214] px-6 py-4 text-sm font-medium text-[#F5F3EF] transition hover:bg-[#E5481E]"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#1E8E3E] px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#177030]"
             >
-              <span>Chat with us on WhatsApp</span>
-              <ArrowUpRight className="h-4 w-4" />
+              <MessageCircle className="h-5 w-5" />
+              Chat with us on WhatsApp
             </a>
           </div>
 

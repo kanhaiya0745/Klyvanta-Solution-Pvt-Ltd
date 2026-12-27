@@ -59,7 +59,7 @@ export function App() {
   return (
     <SiteDataProvider>
       <BrowserRouter>
-        <div className="flex min-h-screen flex-col bg-[#F5F3EF] text-[#111214]">
+        <div className="flex min-h-screen flex-col bg-[#FAFAF8] text-[#1A1A1F]">
           <Navbar />
           <main className="flex-1">
             <AnimatedRoutes />

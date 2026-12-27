@@ -3,7 +3,6 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 
 export const LOUVER_EASE = [0.16, 1, 0.3, 1] as const;
 
-/** Masked editorial text line reveal — rises cleanly from baseline clip */
 export function MaskLine({
   children,
   className = '',
@@ -20,7 +19,7 @@ export function MaskLine({
         initial={{ y: '108%' }}
         whileInView={{ y: '0%' }}
         viewport={{ once: true, amount: 0.25 }}
-        transition={{ duration: 0.72, delay, ease: LOUVER_EASE }}
+        transition={{ duration: 0.65, delay, ease: LOUVER_EASE }}
       >
         {children}
       </motion.span>
@@ -28,7 +27,6 @@ export function MaskLine({
   );
 }
 
-/** Immediate mount masked reveal for above-the-fold hero lines */
 export function HeroLine({
   children,
   className = '',
@@ -42,9 +40,9 @@ export function HeroLine({
     <span className={`block overflow-hidden ${className}`}>
       <motion.span
         className="block"
-        initial={{ y: '110%' }}
+        initial={{ y: '108%' }}
         animate={{ y: '0%' }}
-        transition={{ duration: 0.85, delay, ease: LOUVER_EASE }}
+        transition={{ duration: 0.75, delay, ease: LOUVER_EASE }}
       >
         {children}
       </motion.span>
@@ -52,7 +50,6 @@ export function HeroLine({
   );
 }
 
-/** Architectural sliding-louver clip-path image reveal + optional subtle parallax */
 export function CurtainFrame({
   src,
   alt,
@@ -71,29 +68,28 @@ export function CurtainFrame({
     target: ref,
     offset: ['start end', 'end start'],
   });
-  const y = useTransform(scrollYProgress, [0, 1], parallax ? ['-6%', '6%'] : ['0%', '0%']);
+  const y = useTransform(scrollYProgress, [0, 1], parallax ? ['-5%', '5%'] : ['0%', '0%']);
 
   return (
     <motion.div
       ref={ref}
-      initial={{ clipPath: 'inset(14% 0% 0% 0%)', opacity: 0.85 }}
+      initial={{ clipPath: 'inset(10% 0% 0% 0%)', opacity: 0.9 }}
       whileInView={{ clipPath: 'inset(0% 0% 0% 0%)', opacity: 1 }}
       viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.85, ease: LOUVER_EASE }}
-      className={`relative overflow-hidden bg-[#E5E2DB] ${className}`}
+      transition={{ duration: 0.75, ease: LOUVER_EASE }}
+      className={`relative overflow-hidden rounded-2xl bg-[#EAE8E2] ${className}`}
     >
       <motion.img
         src={src}
         alt={alt}
         loading="lazy"
-        style={parallax ? { y, scale: 1.12 } : undefined}
+        style={parallax ? { y, scale: 1.1 } : undefined}
         className={`h-full w-full object-cover ${imgClassName}`}
       />
     </motion.div>
   );
 }
 
-/** Razor-sharp horizontal hairline rule that draws left-to-right on view */
 export function HairlineRule({
   className = '',
   delay = 0,
@@ -108,13 +104,12 @@ export function HairlineRule({
       initial={{ scaleX: 0 }}
       whileInView={{ scaleX: 1 }}
       viewport={{ once: true, amount: 0.5 }}
-      transition={{ duration: 0.75, delay, ease: LOUVER_EASE }}
-      className={`h-px w-full origin-left ${dark ? 'bg-[#F5F3EF]/18' : 'bg-[#DDD9D0]'} ${className}`}
+      transition={{ duration: 0.65, delay, ease: LOUVER_EASE }}
+      className={`h-px w-full origin-left ${dark ? 'bg-white/15' : 'bg-[#E5E5E0]'} ${className}`}
     />
   );
 }
 
-/** Subtle architectural panel entrance (clip + opacity, no bouncy float) */
 export function ArchitecturalReveal({
   children,
   className = '',
@@ -126,10 +121,10 @@ export function ArchitecturalReveal({
 }) {
   return (
     <motion.div
-      initial={{ opacity: 0, clipPath: 'inset(0% 0% 10% 0%)' }}
-      whileInView={{ opacity: 1, clipPath: 'inset(0% 0% 0% 0%)' }}
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.65, delay, ease: LOUVER_EASE }}
+      transition={{ duration: 0.55, delay, ease: LOUVER_EASE }}
       className={className}
     >
       {children}
@@ -137,10 +132,9 @@ export function ArchitecturalReveal({
   );
 }
 
-/** Tactile dual-label sliding button effect on hover */
 export function SlideLabel({ children }: { children: ReactNode }) {
   return (
-    <span className="relative inline-flex h-[1.25em] overflow-hidden leading-[1.25em]">
+    <span className="relative inline-flex h-[1.3em] overflow-hidden leading-[1.3em]">
       <span className="inline-flex items-center gap-2 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full">
         {children}
       </span>
@@ -154,17 +148,15 @@ export function SlideLabel({ children }: { children: ReactNode }) {
   );
 }
 
-/** Monumental monospaced counter for stats strip */
 export function MonumentalCounter({
   value,
   suffix,
   label,
-  index,
 }: {
   value: number;
   suffix: string;
   label: string;
-  index: number;
+  index?: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.35 });
@@ -172,7 +164,7 @@ export function MonumentalCounter({
 
   useEffect(() => {
     if (!inView) return;
-    const duration = 1250;
+    const duration = 1200;
     const start = performance.now();
     let raf = 0;
 
@@ -188,29 +180,22 @@ export function MonumentalCounter({
   }, [inView, value]);
 
   return (
-    <div
-      ref={ref}
-      className="flex flex-col justify-between px-6 py-10 sm:px-8 sm:py-12"
-    >
-      <span className="font-mono text-[11px] tracking-[0.14em] text-[#F5F3EF]/45 uppercase">
-        [0{index + 1}]
-      </span>
-      <div className="mt-8 font-display text-5xl font-medium tracking-[-0.04em] text-[#F5F3EF] sm:text-6xl lg:text-7xl">
+    <div ref={ref} className="flex flex-col items-start px-6 py-9 sm:px-8 sm:py-11">
+      <div className="font-display text-5xl font-bold tracking-tight text-white tabular-nums sm:text-6xl">
         {display}
         <span className="text-[#E5481E]">{suffix}</span>
       </div>
-      <div className="mt-3 text-sm font-medium text-[#F5F3EF]/70">{label}</div>
+      <div className="mt-2 text-base font-medium text-white/75">{label}</div>
     </div>
   );
 }
 
-/** Hairline scroll progress indicator pinned below navbar */
 export function ScrollProgressBar() {
   const { scrollYProgress } = useScroll();
   return (
     <motion.div
       style={{ scaleX: scrollYProgress }}
-      className="pointer-events-none h-[2px] w-full origin-left bg-[#E5481E]"
+      className="pointer-events-none h-[2.5px] w-full origin-left bg-[#E5481E]"
     />
   );
 }

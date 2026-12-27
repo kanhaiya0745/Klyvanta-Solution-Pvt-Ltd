@@ -1,4 +1,4 @@
-import { AlertCircle, ArrowUpRight, CheckCircle2, Loader2 } from 'lucide-react';
+import { AlertCircle, ArrowRight, CheckCircle2, Loader2 } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
 import { useSiteData } from '../context/SiteDataContext';
 import { ApiError, submitQuoteEnquiry } from '../lib/api';
@@ -103,7 +103,9 @@ export function QuoteForm({
     <form
       onSubmit={handleSubmit}
       noValidate
-      className={`border border-[#DDD9D0] bg-white ${compact ? 'p-6 sm:p-9' : 'p-7 sm:p-11'}`}
+      className={`rounded-2xl border border-[#E5E5E0] bg-white shadow-[0_8px_30px_rgba(24,26,31,0.04)] ${
+        compact ? 'p-6 sm:p-8' : 'p-6 sm:p-9'
+      }`}
     >
       <div className="hidden" aria-hidden="true">
         <label>
@@ -119,27 +121,19 @@ export function QuoteForm({
         </label>
       </div>
 
-      <div className="flex items-baseline justify-between border-b border-[#DDD9D0] pb-5">
-        <div>
-          <span className="font-mono text-[10.5px] tracking-[0.14em] text-[#E5481E] uppercase">
-            Specification Sheet
-          </span>
-          <h2 className="mt-1.5 font-display text-2xl font-medium tracking-[-0.03em] text-[#111214] sm:text-3xl">
-            Let&apos;s Discuss Your Requirements
-          </h2>
-        </div>
-      </div>
-
-      <p className="mt-4 text-sm text-[#595B60]">
+      <h2 className="font-display text-2xl font-bold text-[#181A1F] sm:text-3xl">
+        Request a Free Quote &amp; Site Visit
+      </h2>
+      <p className="mt-2 text-sm text-[#52555E]">
         Tell us a little about your project. Our team will get back to you with the right next steps.
       </p>
 
       {successMsg && (
         <div
           role="status"
-          className="mt-5 flex items-start gap-3 border-l-2 border-emerald-600 bg-emerald-50 p-4 text-sm text-emerald-950"
+          className="mt-5 flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-950"
         >
-          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700" />
+          <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" />
           <span>{successMsg}</span>
         </div>
       )}
@@ -147,20 +141,17 @@ export function QuoteForm({
       {serverError && (
         <div
           role="alert"
-          className="mt-5 flex items-start gap-3 border-l-2 border-[#E5481E] bg-[#FDF1ED] p-4 text-sm text-[#5C1907]"
+          className="mt-5 flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-900"
         >
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#E5481E]" />
+          <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-red-600" />
           <span>{serverError}</span>
         </div>
       )}
 
-      <div className="mt-8 grid grid-cols-1 gap-x-8 gap-y-7 sm:grid-cols-2">
+      <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
-          <label
-            htmlFor={`name-${sourcePage}`}
-            className="block font-mono text-[10.5px] tracking-[0.12em] text-[#595B60] uppercase"
-          >
-            01 / Full Name *
+          <label htmlFor={`name-${sourcePage}`} className="mb-1.5 block text-sm font-medium text-[#181A1F]">
+            Full Name *
           </label>
           <input
             id={`name-${sourcePage}`}
@@ -172,21 +163,18 @@ export function QuoteForm({
               setFullName(e.target.value);
               if (fieldErrors.fullName) setFieldErrors((p) => ({ ...p, fullName: '' }));
             }}
-            className={`spec-input ${fieldErrors.fullName ? 'border-b-[#E5481E]' : ''}`}
+            className={`form-field ${fieldErrors.fullName ? 'border-red-500' : ''}`}
             autoComplete="name"
             required
           />
           {fieldErrors.fullName && (
-            <p className="mt-1.5 text-xs text-[#E5481E]">{fieldErrors.fullName}</p>
+            <p className="mt-1 text-xs font-medium text-red-600">{fieldErrors.fullName}</p>
           )}
         </div>
 
         <div>
-          <label
-            htmlFor={`phone-${sourcePage}`}
-            className="block font-mono text-[10.5px] tracking-[0.12em] text-[#595B60] uppercase"
-          >
-            02 / Phone Number *
+          <label htmlFor={`phone-${sourcePage}`} className="mb-1.5 block text-sm font-medium text-[#181A1F]">
+            Phone Number *
           </label>
           <input
             id={`phone-${sourcePage}`}
@@ -198,21 +186,18 @@ export function QuoteForm({
               setPhone(e.target.value);
               if (fieldErrors.phone) setFieldErrors((p) => ({ ...p, phone: '' }));
             }}
-            className={`spec-input ${fieldErrors.phone ? 'border-b-[#E5481E]' : ''}`}
+            className={`form-field ${fieldErrors.phone ? 'border-red-500' : ''}`}
             autoComplete="tel"
             required
           />
           {fieldErrors.phone && (
-            <p className="mt-1.5 text-xs text-[#E5481E]">{fieldErrors.phone}</p>
+            <p className="mt-1 text-xs font-medium text-red-600">{fieldErrors.phone}</p>
           )}
         </div>
 
         <div>
-          <label
-            htmlFor={`email-${sourcePage}`}
-            className="block font-mono text-[10.5px] tracking-[0.12em] text-[#595B60] uppercase"
-          >
-            03 / Email (Optional)
+          <label htmlFor={`email-${sourcePage}`} className="mb-1.5 block text-sm font-medium text-[#181A1F]">
+            Email Address (Optional)
           </label>
           <input
             id={`email-${sourcePage}`}
@@ -224,20 +209,17 @@ export function QuoteForm({
               setEmail(e.target.value);
               if (fieldErrors.email) setFieldErrors((p) => ({ ...p, email: '' }));
             }}
-            className={`spec-input ${fieldErrors.email ? 'border-b-[#E5481E]' : ''}`}
+            className={`form-field ${fieldErrors.email ? 'border-red-500' : ''}`}
             autoComplete="email"
           />
           {fieldErrors.email && (
-            <p className="mt-1.5 text-xs text-[#E5481E]">{fieldErrors.email}</p>
+            <p className="mt-1 text-xs font-medium text-red-600">{fieldErrors.email}</p>
           )}
         </div>
 
         <div>
-          <label
-            htmlFor={`service-${sourcePage}`}
-            className="block font-mono text-[10.5px] tracking-[0.12em] text-[#595B60] uppercase"
-          >
-            04 / Service Required *
+          <label htmlFor={`service-${sourcePage}`} className="mb-1.5 block text-sm font-medium text-[#181A1F]">
+            What do you need? *
           </label>
           <select
             id={`service-${sourcePage}`}
@@ -248,7 +230,7 @@ export function QuoteForm({
                 setFieldErrors((p) => ({ ...p, serviceRequired: '' }));
               }
             }}
-            className={`spec-input ${fieldErrors.serviceRequired ? 'border-b-[#E5481E]' : ''}`}
+            className={`form-field ${fieldErrors.serviceRequired ? 'border-red-500' : ''}`}
             required
           >
             <option value="" disabled>
@@ -261,56 +243,53 @@ export function QuoteForm({
             ))}
           </select>
           {fieldErrors.serviceRequired && (
-            <p className="mt-1.5 text-xs text-[#E5481E]">{fieldErrors.serviceRequired}</p>
+            <p className="mt-1 text-xs font-medium text-red-600">{fieldErrors.serviceRequired}</p>
           )}
         </div>
       </div>
 
-      <div className="mt-7">
-        <label
-          htmlFor={`message-${sourcePage}`}
-          className="block font-mono text-[10.5px] tracking-[0.12em] text-[#595B60] uppercase"
-        >
-          05 / Project Details *
+      <div className="mt-4">
+        <label htmlFor={`message-${sourcePage}`} className="mb-1.5 block text-sm font-medium text-[#181A1F]">
+          Tell us about your project *
         </label>
         <textarea
           id={`message-${sourcePage}`}
           rows={compact ? 3 : 4}
           maxLength={3000}
-          placeholder="Tell us about your space, capacity need, or maintenance requirement"
+          placeholder="Example: Need 2 split ACs installed in my home or a VRF quote for our office"
           value={message}
           onChange={(e) => {
             setMessage(e.target.value);
             if (fieldErrors.message) setFieldErrors((p) => ({ ...p, message: '' }));
           }}
-          className={`spec-input resize-y ${fieldErrors.message ? 'border-b-[#E5481E]' : ''}`}
+          className={`form-field resize-y ${fieldErrors.message ? 'border-red-500' : ''}`}
           required
         />
         {fieldErrors.message && (
-          <p className="mt-1.5 text-xs text-[#E5481E]">{fieldErrors.message}</p>
+          <p className="mt-1 text-xs font-medium text-red-600">{fieldErrors.message}</p>
         )}
       </div>
 
-      <div className="mt-9 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+      <div className="mt-6 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
         <button
           type="submit"
           disabled={submitting}
-          className="group inline-flex items-center gap-2.5 bg-[#111214] px-8 py-4 text-sm font-medium text-[#F5F3EF] transition-colors hover:bg-[#E5481E] disabled:opacity-65"
+          className="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#E5481E] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_8px_18px_rgba(229,72,30,0.22)] transition hover:bg-[#C83C16] disabled:opacity-65 sm:w-auto"
         >
           {submitting ? (
             <>
               <Loader2 className="h-4 w-4 animate-spin" />
-              <span>Sending Enquiry...</span>
+              <span>Sending...</span>
             </>
           ) : (
             <SlideLabel>
               <span>Send Enquiry</span>
-              <ArrowUpRight className="h-4 w-4" />
+              <ArrowRight className="h-4 w-4" />
             </SlideLabel>
           )}
         </button>
 
-        <p className="font-mono text-[11px] text-[#717378]">
+        <p className="text-xs text-[#6B6F79]">
           Your details are only used to respond to this enquiry.
         </p>
       </div>

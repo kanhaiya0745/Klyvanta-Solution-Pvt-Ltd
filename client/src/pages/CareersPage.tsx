@@ -1,9 +1,10 @@
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowRight, Briefcase, CheckCircle2, Mail, MapPin } from 'lucide-react';
 import { useState } from 'react';
 import { ApplicationModal } from '../components/ApplicationModal';
 import { ArchitecturalReveal } from '../components/MotionPrimitives';
 import { PageHero } from '../components/PageHero';
 import { useSiteData } from '../context/SiteDataContext';
+import { DynamicIcon } from '../lib/iconMap';
 import type { JobOpeningItem } from '../types/site';
 
 export function CareersPage() {
@@ -20,132 +21,139 @@ export function CareersPage() {
         bgImage="/images/hvac/hero-commercial.jpg"
       />
 
-      <section className="border-b border-[#DDD9D0] bg-white py-20">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8">
-          <p className="max-w-3xl font-serif text-2xl italic leading-snug text-[#111214] sm:text-3xl">
+      <section className="border-b border-[#E5E5E0] bg-white py-16">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6">
+          <p className="rounded-2xl border border-[#DCE5EC] bg-[#EBF2F7] p-6 text-base leading-relaxed text-[#181A1F] sm:text-lg">
             At {data.company.legalName}, our people are the foundation of our success. We are
             looking for talented, dedicated and motivated professionals who are passionate about
             their work and eager to grow with us.
           </p>
 
-          <div className="mt-16">
-            <div className="border-b border-[#DDD9D0] pb-4 font-mono text-[11px] tracking-[0.16em] text-[#E5481E] uppercase">
-              [ Current Job Openings &middot; 0{data.jobOpenings.length} ]
-            </div>
+          <div className="mt-12">
+            <h2 className="font-display text-3xl font-bold text-[#181A1F]">
+              Current Job Openings
+            </h2>
 
-            <div className="divide-y divide-[#DDD9D0] border-b border-[#DDD9D0]">
+            <div className="mt-6 space-y-6">
               {data.jobOpenings.map((job, idx) => (
-                <ArchitecturalReveal key={job.slug} delay={idx * 0.05} className="py-10">
-                  <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-                    <div className="lg:col-span-4">
-                      <span className="font-mono text-[11px] text-[#717378]">
-                        0{idx + 1} / {job.department}
+                <ArchitecturalReveal
+                  key={job.slug}
+                  delay={idx * 0.05}
+                  className="rounded-2xl border border-[#E5E5E0] bg-[#FAFAF8] p-6 sm:p-7"
+                >
+                  <div className="flex flex-col justify-between gap-4 border-b border-[#E5E5E0] pb-5 sm:flex-row sm:items-center">
+                    <div className="flex items-start gap-3.5">
+                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#EBF2F7] text-[#1E4D6B]">
+                        <DynamicIcon name={job.iconName} className="h-5 w-5" />
                       </span>
-                      <h2 className="mt-2 font-display text-3xl font-medium tracking-tight text-[#111214]">
-                        {job.title}
-                      </h2>
-                      <p className="mt-2 font-mono text-xs text-[#595B60] uppercase">
-                        {job.location}
-                      </p>
-                      <button
-                        type="button"
-                        onClick={() => setSelectedJob(job)}
-                        className="mt-6 inline-flex items-center gap-2 bg-[#111214] px-6 py-3 text-xs font-medium text-[#F5F3EF] transition hover:bg-[#E5481E]"
-                      >
-                        <span>Apply Now</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" />
-                      </button>
+                      <div>
+                        <h3 className="font-display text-2xl font-bold text-[#181A1F]">
+                          {job.title}
+                        </h3>
+                        <div className="mt-1 flex flex-wrap items-center gap-3 text-xs font-medium text-[#52555E]">
+                          <span className="inline-flex items-center gap-1">
+                            <Briefcase className="h-3.5 w-3.5 text-[#E5481E]" />
+                            {job.department}
+                          </span>
+                          <span className="inline-flex items-center gap-1">
+                            <MapPin className="h-3.5 w-3.5 text-[#1E4D6B]" />
+                            {job.location}
+                          </span>
+                        </div>
+                      </div>
                     </div>
 
-                    <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:col-span-8">
-                      <div>
-                        <h3 className="font-mono text-[10.5px] tracking-[0.14em] text-[#595B60] uppercase">
-                          {job.eligibilityHeading}
-                        </h3>
-                        <ul className="mt-4 space-y-2 text-sm leading-relaxed text-[#45474B]">
-                          {job.eligibility.map((item) => (
-                            <li key={item} className="flex gap-2.5">
-                              <span className="mt-2 h-1 w-1 shrink-0 bg-[#E5481E]" />
-                              <span>{item}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                      <div>
-                        <h3 className="font-mono text-[10.5px] tracking-[0.14em] text-[#595B60] uppercase">
-                          Required Skills
-                        </h3>
-                        <ul className="mt-4 space-y-2 text-sm leading-relaxed text-[#45474B]">
-                          {job.skills.map((item) => (
-                            <li key={item} className="flex gap-2.5">
-                              <span className="mt-2 h-1 w-1 shrink-0 bg-[#111214]" />
-                              <span>{item}</span>
-                            </li>
-                          ))}
-                        </ul>
-                        {job.experienceNote && (
-                          <p className="mt-4 font-mono text-[11px] text-[#1E4D6B] uppercase">
-                            Experience: {job.experienceNote}
-                          </p>
-                        )}
-                      </div>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedJob(job)}
+                      className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#E5481E] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#C83C16]"
+                    >
+                      <span>Apply for This Job</span>
+                      <ArrowRight className="h-4 w-4" />
+                    </button>
+                  </div>
+
+                  <div className="mt-5 grid grid-cols-1 gap-6 md:grid-cols-2">
+                    <div>
+                      <h4 className="font-display text-sm font-bold text-[#181A1F]">
+                        {job.eligibilityHeading}
+                      </h4>
+                      <ul className="mt-3 space-y-2 text-sm text-[#52555E]">
+                        {job.eligibility.map((item) => (
+                          <li key={item} className="flex items-start gap-2">
+                            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#1E4D6B]" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div>
+                      <h4 className="font-display text-sm font-bold text-[#181A1F]">
+                        Required Skills
+                      </h4>
+                      <ul className="mt-3 space-y-2 text-sm text-[#52555E]">
+                        {job.skills.map((item) => (
+                          <li key={item} className="flex items-start gap-2">
+                            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#E5481E]" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
                   </div>
+
+                  {job.experienceNote && (
+                    <p className="mt-4 inline-block rounded-lg bg-[#EBF2F7] px-3 py-1.5 text-xs font-semibold text-[#1E4D6B]">
+                      Experience: {job.experienceNote}
+                    </p>
+                  )}
                 </ArchitecturalReveal>
               ))}
             </div>
           </div>
 
-          <div className="mt-16 grid grid-cols-1 gap-10 lg:grid-cols-12">
-            <div className="border border-[#DDD9D0] bg-[#F5F3EF] p-8 lg:col-span-6">
-              <span className="font-mono text-[11px] tracking-[0.14em] text-[#595B60] uppercase">
-                [ Why Join Us ]
-              </span>
-              <h2 className="mt-2 font-display text-2xl font-medium text-[#111214]">
+          <div className="mt-12 grid grid-cols-1 gap-7 md:grid-cols-2">
+            <div className="rounded-2xl border border-[#E5E5E0] bg-[#FAFAF8] p-7">
+              <h2 className="font-display text-2xl font-bold text-[#181A1F]">
                 Why Join Klyvanta Solution?
               </h2>
-              <ul className="mt-6 divide-y divide-[#DDD9D0] border-y border-[#DDD9D0]">
-                {data.careerBenefits.map((b, i) => (
-                  <li key={b} className="flex items-baseline gap-4 py-3.5 text-sm text-[#111214]">
-                    <span className="font-mono text-[10.5px] text-[#E5481E]">0{i + 1}</span>
+              <ul className="mt-5 space-y-3 text-sm text-[#52555E] sm:text-base">
+                {data.careerBenefits.map((b) => (
+                  <li key={b} className="flex items-start gap-2.5">
+                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#1E4D6B]" />
                     <span>{b}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="bg-[#111214] p-8 text-[#F5F3EF] lg:col-span-6">
-              <span className="font-mono text-[11px] tracking-[0.14em] text-[#E5481E] uppercase">
-                [ How to Apply ]
-              </span>
-              <p className="mt-4 text-sm text-[#F5F3EF]/75">
+            <div className="rounded-2xl bg-[#181A1F] p-7 text-white">
+              <h2 className="font-display text-2xl font-bold">How to Apply</h2>
+              <p className="mt-2 text-sm text-white/75">
                 Send your updated resume or work experience details to:
               </p>
               <a
                 href={`mailto:${data.company.email}`}
-                className="mt-2 block break-all font-mono text-sm text-white underline underline-offset-4 transition hover:text-[#E5481E]"
+                className="mt-3 inline-flex items-center gap-2 break-all rounded-xl bg-white/10 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-white/20"
               >
+                <Mail className="h-4 w-4 shrink-0 text-[#E5481E]" />
                 {data.company.email}
               </a>
 
-              <div className="mt-6 border-t border-[#F5F3EF]/15 pt-5">
-                <div className="font-mono text-[10.5px] tracking-[0.12em] text-[#F5F3EF]/50 uppercase">
-                  Email subject
-                </div>
-                <ul className="mt-3 space-y-2 text-sm text-[#F5F3EF]/85">
-                  {data.careerEmailSubjects.map((subject) => (
-                    <li key={subject}>
-                      <a
-                        href={`mailto:${data.company.email}?subject=${encodeURIComponent(subject)}`}
-                        className="transition hover:text-[#E5481E]"
-                      >
-                        &rarr; {subject}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <p className="mt-6 font-serif text-xl italic text-[#E5481E]">
+              <h3 className="mt-5 text-xs font-semibold text-white/60 uppercase">Email subject</h3>
+              <ul className="mt-2 space-y-1.5 text-sm text-white/85">
+                {data.careerEmailSubjects.map((subject) => (
+                  <li key={subject}>
+                    <a
+                      href={`mailto:${data.company.email}?subject=${encodeURIComponent(subject)}`}
+                      className="transition hover:text-[#E5481E]"
+                    >
+                      &bull; {subject}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-5 text-sm font-semibold text-[#E5481E]">
                 Grow Together with {data.company.legalName}!
               </p>
             </div>
