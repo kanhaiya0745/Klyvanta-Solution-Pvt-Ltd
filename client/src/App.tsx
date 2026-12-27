@@ -10,6 +10,7 @@ import { AboutPage } from './pages/AboutPage';
 import { AdminPage } from './pages/AdminPage';
 import { CareersPage } from './pages/CareersPage';
 import { ContactPage } from './pages/ContactPage';
+import { CsrPage } from './pages/CsrPage';
 import { HomePage } from './pages/HomePage';
 import { ProjectsPage } from './pages/ProjectsPage';
 import { ServicesPage } from './pages/ServicesPage';
@@ -45,6 +46,7 @@ function AnimatedRoutes() {
           <Route path="/services" element={<ServicesPage />} />
           <Route path="/strength" element={<StrengthPage />} />
           <Route path="/projects" element={<ProjectsPage />} />
+          <Route path="/csr" element={<CsrPage />} />
           <Route path="/careers" element={<CareersPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/admin" element={<AdminPage />} />

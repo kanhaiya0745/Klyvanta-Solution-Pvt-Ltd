@@ -10,6 +10,7 @@ const FOOTER_LINKS = [
   { to: '/strength', label: 'How We Work' },
   { to: '/about#team', label: 'Directors' },
   { to: '/projects', label: 'Projects' },
+  { to: '/csr', label: 'CSR' },
   { to: '/services#faq', label: 'FAQ' },
   { to: '/contact', label: 'Contact' },
   { to: '/careers', label: 'Careers' },

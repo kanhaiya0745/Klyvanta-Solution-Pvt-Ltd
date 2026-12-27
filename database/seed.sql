@@ -67,9 +67,10 @@ INSERT INTO services (slug, title, category, short_description, icon_name, image
   ('chillers-and-plants', 'Chillers and plants', 'Cooling Systems', 'Air-cooled and water-cooled chiller systems for commercial and industrial loads.', 'Factory', '/images/hvac/chiller-plant.jpg', TRUE, 'Chiller', 4),
   ('ventilation-fresh-air', 'Ventilation and fresh air', 'Air Quality & Cold Chain', 'Basement, kitchen and exhaust ventilation for healthy, safe indoor air.', 'Wind', '/images/hvac/hero-commercial.jpg', TRUE, 'Other', 5),
   ('air-purifiers-clean-rooms', 'Air purifiers and clean rooms', 'Air Quality & Cold Chain', 'Improve indoor air quality with duct-mounted purification and clean-air rooms.', 'ShieldCheck', '/images/hvac/ductable-ceiling.jpg', TRUE, 'Other', 6),
-  ('cold-storage', 'Cold storage', 'Air Quality & Cold Chain', 'Design and installation of cold rooms and deep-freeze systems.', 'ThermometerSnowflake', NULL, FALSE, 'Other', 7),
-  ('electrical-work', 'Electrical work', 'Electrical & Maintenance', 'Wiring, panels, power supply for AC loads and complete electrical installation.', 'Zap', NULL, FALSE, 'Electrical work', 8),
-  ('amc-and-repair', 'AMC and repair', 'Electrical & Maintenance', 'Annual maintenance, gas refilling, breakdown repair and spare parts support.', 'Wrench', NULL, FALSE, 'AMC / maintenance', 9)
+  ('cold-storage', 'Cold storage', 'Air Quality & Cold Chain', 'Design and installation of cold rooms and deep-freeze systems.', 'ThermometerSnowflake', '/images/hvac/cold-storage.jpg', FALSE, 'Other', 7),
+  ('electrical-work', 'Electrical work', 'Electrical & Maintenance', 'Wiring, panels, power supply for AC loads and complete electrical installation.', 'Zap', '/images/hvac/electrical-work.jpg', FALSE, 'Electrical work', 8),
+  ('amc-and-repair', 'AMC and repair', 'Electrical & Maintenance', 'Annual maintenance, gas refilling, breakdown repair and spare parts support.', 'Wrench', '/images/hvac/amc-repair.jpg', FALSE, 'AMC / maintenance', 9),
+  ('mes-services', 'MES Services', 'Government & Institutional', 'Delivering MES Services for the last 6 years, covering air conditioning, HVAC and electrical works.', 'ShieldCheck', '/images/hvac/mes-services.jpg', TRUE, 'MES Services', 10)
 ON DUPLICATE KEY UPDATE
   title = VALUES(title),
   category = VALUES(category),
@@ -89,6 +90,7 @@ INSERT INTO service_catalog_items (group_name, label, sort_order) VALUES
   ('footer_service', 'Cold Storage & Deep Freezer Systems', 6),
   ('footer_service', 'Electrical Work & Wiring', 7),
   ('footer_service', 'After-Sales HVAC Maintenance & Support', 8),
+  ('footer_service', 'MES Services (Last 6 Years)', 9),
   ('amc_plan', 'Annual Maintenance Contract (AMC)', 1),
   ('amc_plan', 'Comprehensive AMC (CAMC)', 2),
   ('amc_plan', 'Split/Cassette/Tower AC AMC', 3),

@@ -12,6 +12,7 @@ const NAV_ITEMS = [
   { to: '/services', label: 'Services' },
   { to: '/strength', label: 'Our Strength' },
   { to: '/projects', label: 'Projects' },
+  { to: '/csr', label: 'CSR' },
   { to: '/careers', label: 'Careers' },
   { to: '/contact', label: 'Contact' },
 ];
@@ -55,7 +56,7 @@ export function Navbar() {
                 to={item.to}
                 end={item.to === '/'}
                 className={({ isActive }) =>
-                  `relative rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${
+                  `relative whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-medium transition-colors xl:px-3.5 ${
                     isActive
                       ? 'text-[#181A1F]'
                       : 'text-[#52555E] hover:bg-[#F2F1EC] hover:text-[#181A1F]'
@@ -78,11 +79,11 @@ export function Navbar() {
             ))}
           </nav>
 
-          <div className="hidden items-center gap-4 lg:flex">
+          <div className="hidden items-center gap-3 xl:gap-4 lg:flex">
             {primaryPhone && (
               <a
                 href={primaryPhone.telHref}
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#181A1F] transition hover:text-[#E5481E]"
+                className="hidden items-center gap-1.5 whitespace-nowrap text-sm font-semibold text-[#181A1F] transition hover:text-[#E5481E] xl:inline-flex"
               >
                 <Phone className="h-4 w-4 text-[#E5481E]" aria-hidden="true" />
                 {primaryPhone.displayNumber}

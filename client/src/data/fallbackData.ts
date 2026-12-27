@@ -125,7 +125,7 @@ export const FALLBACK_SITE_DATA: SiteDataPayload = {
       shortDescription:
         'Design and installation of cold rooms and deep-freeze systems.',
       iconName: 'ThermometerSnowflake',
-      imageUrl: null,
+      imageUrl: '/images/hvac/cold-storage.jpg',
       featuredOnHome: false,
       inquiryOption: 'Other',
     },
@@ -136,7 +136,7 @@ export const FALLBACK_SITE_DATA: SiteDataPayload = {
       shortDescription:
         'Wiring, panels, power supply for AC loads and complete electrical installation.',
       iconName: 'Zap',
-      imageUrl: null,
+      imageUrl: '/images/hvac/electrical-work.jpg',
       featuredOnHome: false,
       inquiryOption: 'Electrical work',
     },
@@ -147,9 +147,20 @@ export const FALLBACK_SITE_DATA: SiteDataPayload = {
       shortDescription:
         'Annual maintenance, gas refilling, breakdown repair and spare parts support.',
       iconName: 'Wrench',
-      imageUrl: null,
+      imageUrl: '/images/hvac/amc-repair.jpg',
       featuredOnHome: false,
       inquiryOption: 'AMC / maintenance',
+    },
+    {
+      slug: 'mes-services',
+      title: 'MES Services',
+      category: 'Government & Institutional',
+      shortDescription:
+        'Delivering MES Services for the last 6 years, covering air conditioning, HVAC and electrical works.',
+      iconName: 'ShieldCheck',
+      imageUrl: '/images/hvac/mes-services.jpg',
+      featuredOnHome: true,
+      inquiryOption: 'MES Services',
     },
   ],
   footerServices: [
@@ -161,6 +172,7 @@ export const FALLBACK_SITE_DATA: SiteDataPayload = {
     'Cold Storage & Deep Freezer Systems',
     'Electrical Work & Wiring',
     'After-Sales HVAC Maintenance & Support',
+    'MES Services (Last 6 Years)',
   ],
   amcPlans: [
     'Annual Maintenance Contract (AMC)',
@@ -425,6 +437,7 @@ export const FALLBACK_SITE_DATA: SiteDataPayload = {
     'Chiller',
     'Electrical work',
     'AMC / maintenance',
+    'MES Services',
     'Other',
   ],
 };
