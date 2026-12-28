@@ -55,6 +55,23 @@ export function HomePage() {
   const [activeServiceIdx, setActiveServiceIdx] = useState(0);
   const [modalService, setModalService] = useState<ServiceItem | null>(null);
   const [activeTestimonial, setActiveTestimonial] = useState(0);
+  const serviceItemRefs = useRef<Array<HTMLDivElement | null>>([]);
+  const scrollTimerRef = useRef<number | null>(null);
+
+  const handleSelectService = (idx: number) => {
+    setActiveServiceIdx(idx);
+    if (typeof window !== 'undefined' && window.innerWidth < 1024) {
+      if (scrollTimerRef.current !== null) {
+        window.clearTimeout(scrollTimerRef.current);
+      }
+      scrollTimerRef.current = window.setTimeout(() => {
+        const el = serviceItemRefs.current[idx];
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 260);
+    }
+  };
 
   const processRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress: processProgress } = useScroll({
@@ -125,7 +142,7 @@ export function HomePage() {
                 One partner for every cooling need
               </h2>
               <p className="mt-2 max-w-2xl text-base text-[#52555E]">
-                Click or hover any service below to see how we can help your home, office or factory.
+                Select any service below to see how we can help your home, office or factory.
               </p>
             </div>
             <Link
@@ -138,51 +155,119 @@ export function HomePage() {
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
-            {/* Left Clear Service List */}
+            {/* Left Clear Service List (inline accordion preview on mobile/tablet) */}
             <div className="space-y-2 lg:col-span-7">
               {data.services.map((service, idx) => {
                 const isActive = idx === activeServiceIdx;
                 return (
-                  <button
+                  <div
                     key={service.slug}
-                    type="button"
-                    onMouseEnter={() => setActiveServiceIdx(idx)}
-                    onClick={() => setActiveServiceIdx(idx)}
-                    className={`flex w-full items-start justify-between gap-4 rounded-xl border px-5 py-4 text-left transition ${
+                    ref={(el) => {
+                      serviceItemRefs.current[idx] = el;
+                    }}
+                    className={`scroll-mt-24 overflow-hidden rounded-xl border transition ${
                       isActive
                         ? 'border-[#1E4D6B]/35 bg-white shadow-sm'
                         : 'border-transparent bg-transparent hover:bg-white/70'
                     }`}
                   >
-                    <div className="flex items-start gap-3.5">
-                      <span
-                        className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition ${
-                          isActive
-                            ? 'bg-[#E5481E] text-white'
-                            : 'bg-[#EBF2F7] text-[#1E4D6B]'
-                        }`}
-                      >
-                        <DynamicIcon name={service.iconName} className="h-4.5 w-4.5" />
-                      </span>
-                      <div>
-                        <h3 className="font-display text-lg font-semibold text-[#181A1F]">
-                          {service.title}
-                        </h3>
-                        <p className="mt-1 text-sm text-[#52555E]">{service.shortDescription}</p>
+                    <button
+                      type="button"
+                      aria-expanded={isActive}
+                      onMouseEnter={() => {
+                        if (window.innerWidth >= 1024) setActiveServiceIdx(idx);
+                      }}
+                      onClick={() => handleSelectService(idx)}
+                      className="flex w-full items-start justify-between gap-4 px-5 py-4 text-left"
+                    >
+                      <div className="flex items-start gap-3.5">
+                        <span
+                          className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition ${
+                            isActive
+                              ? 'bg-[#E5481E] text-white'
+                              : 'bg-[#EBF2F7] text-[#1E4D6B]'
+                          }`}
+                        >
+                          <DynamicIcon name={service.iconName} className="h-4.5 w-4.5" />
+                        </span>
+                        <div>
+                          <h3 className="font-display text-lg font-semibold text-[#181A1F]">
+                            {service.title}
+                          </h3>
+                          <p className="mt-1 text-sm text-[#52555E]">{service.shortDescription}</p>
+                        </div>
                       </div>
-                    </div>
-                    <ArrowRight
-                      className={`mt-2 h-4 w-4 shrink-0 transition ${
-                        isActive ? 'translate-x-1 text-[#E5481E]' : 'text-[#9A9EA7]'
-                      }`}
-                    />
-                  </button>
+                      <ArrowRight
+                        className={`mt-2 h-4 w-4 shrink-0 transition ${
+                          isActive
+                            ? 'rotate-90 text-[#E5481E] lg:rotate-0 lg:translate-x-1'
+                            : 'text-[#9A9EA7]'
+                        }`}
+                      />
+                    </button>
+
+                    {/* Mobile / Tablet Inline Preview (shows right inside the tapped service) */}
+                    <AnimatePresence initial={false}>
+                      {isActive && (
+                        <motion.div
+                          key={`${service.slug}-mobile-preview`}
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: 'auto', opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.24, ease: LOUVER_EASE }}
+                          className="overflow-hidden lg:hidden"
+                        >
+                          <div className="border-t border-[#E5E5E0] bg-white">
+                            <div className="relative aspect-[16/10] overflow-hidden bg-[#181A1F]">
+                              {service.imageUrl ? (
+                                <img
+                                  src={service.imageUrl}
+                                  alt={service.title}
+                                  className="h-full w-full object-cover"
+                                />
+                              ) : (
+                                <div className="flex h-full w-full flex-col items-center justify-center bg-[#1E4D6B] p-6 text-center text-white">
+                                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15">
+                                    <DynamicIcon name={service.iconName} className="h-6 w-6" />
+                                  </span>
+                                  <span className="mt-3 text-sm font-medium text-white/90">
+                                    {service.category}
+                                  </span>
+                                </div>
+                              )}
+                            </div>
+                            <div className="p-4 sm:p-5">
+                              <span className="inline-block rounded-full bg-[#EBF2F7] px-3 py-1 text-xs font-semibold text-[#1E4D6B]">
+                                {service.category}
+                              </span>
+                              <div className="mt-4 flex flex-wrap gap-2.5">
+                                <Link
+                                  to={`/contact?service=${encodeURIComponent(service.inquiryOption)}`}
+                                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#E5481E] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#C83C16]"
+                                >
+                                  <span>Get a Quote</span>
+                                  <ArrowRight className="h-4 w-4" />
+                                </Link>
+                                <button
+                                  type="button"
+                                  onClick={() => setModalService(service)}
+                                  className="rounded-xl border border-[#D8D8D2] px-4 py-2.5 text-sm font-semibold text-[#181A1F] transition hover:bg-[#F2F1EC]"
+                                >
+                                  Learn more
+                                </button>
+                              </div>
+                            </div>
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
                 );
               })}
             </div>
 
-            {/* Right Clean Preview Card */}
-            <div className="lg:col-span-5">
+            {/* Right Clean Preview Card (desktop only) */}
+            <div className="hidden lg:col-span-5 lg:block">
               <div className="sticky top-26 overflow-hidden rounded-2xl border border-[#E5E5E0] bg-white shadow-[0_10px_30px_rgba(24,26,31,0.06)]">
                 <div className="relative aspect-[4/3] overflow-hidden bg-[#181A1F]">
                   <AnimatePresence mode="wait">
