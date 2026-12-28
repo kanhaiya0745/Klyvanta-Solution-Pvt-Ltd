@@ -31,6 +31,30 @@ export function AboutPage() {
             <p className="mt-6 font-display text-lg font-semibold italic text-[#E5481E]">
               {data.company.motto}
             </p>
+            {(data.company.cin?.trim() || data.company.gstin?.trim()) && (
+              <dl className="mt-8 grid grid-cols-1 gap-4 rounded-2xl border border-[#E5E5E0] bg-[#FAFAF8] p-5 sm:grid-cols-2">
+                {data.company.cin?.trim() && (
+                  <div>
+                    <dt className="text-xs font-semibold uppercase tracking-wider text-[#6B6F79]">
+                      Corporate Identity Number (CIN)
+                    </dt>
+                    <dd className="mt-1 font-mono text-sm font-semibold tracking-wide text-[#181A1F] tabular-nums">
+                      {data.company.cin}
+                    </dd>
+                  </div>
+                )}
+                {data.company.gstin?.trim() && (
+                  <div>
+                    <dt className="text-xs font-semibold uppercase tracking-wider text-[#6B6F79]">
+                      GST Identification Number (GSTIN)
+                    </dt>
+                    <dd className="mt-1 font-mono text-sm font-semibold tracking-wide text-[#181A1F] tabular-nums">
+                      {data.company.gstin}
+                    </dd>
+                  </div>
+                )}
+              </dl>
+            )}
           </div>
 
           <div className="space-y-4 lg:col-span-6">

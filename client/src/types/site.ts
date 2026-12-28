@@ -10,6 +10,8 @@ export interface CompanyProfile {
   tagline: string;
   motto: string;
   registrationNote: string;
+  cin?: string;
+  gstin?: string;
   heroHeading: string;
   heroSubheading: string;
   aboutHeading: string;

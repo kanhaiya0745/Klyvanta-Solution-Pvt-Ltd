@@ -1,8 +1,54 @@
-import { Clock3, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { Check, Clock3, Copy, Mail, MapPin, MessageCircle, Phone, ShieldCheck } from 'lucide-react';
+import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { PageHero } from '../components/PageHero';
 import { QuoteForm } from '../components/QuoteForm';
 import { useSiteData } from '../context/SiteDataContext';
+
+function RegistrationIdRow({ label, value }: { label: string; value: string }) {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      // Clipboard unavailable in restricted context
+    }
+  };
+
+  return (
+    <div className="flex items-center justify-between gap-3 rounded-xl border border-[#E5E5E0] bg-[#FAFAF8] px-3 py-2">
+      <div className="min-w-0">
+        <span className="text-[11px] font-semibold uppercase tracking-wider text-[#6B6F79]">
+          {label}
+        </span>
+        <div className="truncate font-mono text-sm font-semibold tracking-wide text-[#181A1F] tabular-nums">
+          {value}
+        </div>
+      </div>
+      <button
+        type="button"
+        onClick={handleCopy}
+        aria-label={`Copy ${label}`}
+        className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-[#D8D8D2] bg-white px-2.5 py-1.5 text-xs font-medium text-[#181A1F] transition hover:border-[#1E4D6B] hover:text-[#1E4D6B]"
+      >
+        {copied ? (
+          <>
+            <Check className="h-3.5 w-3.5 text-emerald-600" />
+            <span className="text-emerald-700">Copied</span>
+          </>
+        ) : (
+          <>
+            <Copy className="h-3.5 w-3.5" />
+            <span>Copy</span>
+          </>
+        )}
+      </button>
+    </div>
+  );
+}
 
 export function ContactPage() {
   const { data } = useSiteData();
@@ -91,6 +137,32 @@ export function ContactPage() {
                 </div>
               </div>
             </div>
+
+            {(data.company.cin?.trim() || data.company.gstin?.trim()) && (
+              <div className="rounded-2xl border border-[#E5E5E0] bg-white p-5">
+                <div className="flex items-start gap-3.5">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EBF2F7] text-[#1E4D6B]">
+                    <ShieldCheck className="h-5 w-5" />
+                  </span>
+                  <div className="min-w-0 flex-1 space-y-2.5">
+                    <div>
+                      <div className="text-xs font-semibold text-[#6B6F79]">
+                        Registration &amp; Tax Details
+                      </div>
+                      <p className="mt-0.5 text-sm font-semibold text-[#181A1F]">
+                        {data.company.legalName}
+                      </p>
+                    </div>
+                    {data.company.cin?.trim() && (
+                      <RegistrationIdRow label="CIN" value={data.company.cin} />
+                    )}
+                    {data.company.gstin?.trim() && (
+                      <RegistrationIdRow label="GSTIN" value={data.company.gstin} />
+                    )}
+                  </div>
+                </div>
+              </div>
+            )}
 
             <a
               href={data.company.whatsappUrl}

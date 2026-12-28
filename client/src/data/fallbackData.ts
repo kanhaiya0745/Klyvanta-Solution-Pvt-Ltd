@@ -9,6 +9,8 @@ export const FALLBACK_SITE_DATA: SiteDataPayload = {
     tagline: 'Complete AC & HVAC Solutions',
     motto: 'Innovating Today, Empowering Tomorrow.',
     registrationNote: 'Registered company (MCA approved)',
+    cin: 'U43229HR2026PTC152825',
+    gstin: '06AANCK4103G1ZR',
     heroHeading: 'Complete cooling solutions, designed and installed right.',
     heroSubheading:
       'From a single split AC to VRF and chiller plants, Klyvanta Solution handles design, supply, installation, electrical work and after-sales service under one roof.',

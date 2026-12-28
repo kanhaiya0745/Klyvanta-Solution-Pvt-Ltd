@@ -127,6 +127,28 @@ export function Footer() {
           </div>
         </div>
 
+        {(data.company.cin?.trim() || data.company.gstin?.trim()) && (
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-white/12 py-4 text-xs text-white/70">
+            <span className="font-semibold text-white/90">{data.company.legalName}</span>
+            {data.company.cin?.trim() && (
+              <span className="inline-flex items-center gap-1.5">
+                <span className="text-white/50">CIN:</span>
+                <span className="font-mono tracking-wide text-white/90 tabular-nums">
+                  {data.company.cin}
+                </span>
+              </span>
+            )}
+            {data.company.gstin?.trim() && (
+              <span className="inline-flex items-center gap-1.5">
+                <span className="text-white/50">GSTIN:</span>
+                <span className="font-mono tracking-wide text-white/90 tabular-nums">
+                  {data.company.gstin}
+                </span>
+              </span>
+            )}
+          </div>
+        )}
+
         <div className="flex flex-col items-start justify-between gap-4 pt-6 text-xs text-white/60 sm:flex-row sm:items-center">
           <p>&copy; {year} {data.company.name}. All Rights Reserved.</p>
           <div className="flex items-center gap-5">

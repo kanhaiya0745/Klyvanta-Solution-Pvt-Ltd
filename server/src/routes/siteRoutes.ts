@@ -72,6 +72,8 @@ async function fetchSiteDataFromMysql(): Promise<SiteDataPayload> {
       tagline: String(c.tagline),
       motto: String(c.motto),
       registrationNote: String(c.registration_note),
+      cin: c.cin ? String(c.cin) : CANONICAL_SITE_DATA.company.cin,
+      gstin: c.gstin ? String(c.gstin) : CANONICAL_SITE_DATA.company.gstin,
       heroHeading: String(c.hero_heading),
       heroSubheading: String(c.hero_subheading),
       aboutHeading: String(c.about_heading),

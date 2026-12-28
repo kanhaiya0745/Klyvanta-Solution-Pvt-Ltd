@@ -924,6 +924,24 @@ export function AdminPage() {
                         onChange={(e) => setCompanyDraft({ ...companyDraft, motto: e.target.value })}
                       />
                     </div>
+                    <div>
+                      <label className="mb-1 block text-xs font-semibold">CIN (Corporate Identity Number)</label>
+                      <input
+                        className="form-field font-mono text-sm"
+                        placeholder="e.g. U43229HR2026PTC152825"
+                        value={companyDraft.cin ?? ''}
+                        onChange={(e) => setCompanyDraft({ ...companyDraft, cin: e.target.value })}
+                      />
+                    </div>
+                    <div>
+                      <label className="mb-1 block text-xs font-semibold">GSTIN (GST Number)</label>
+                      <input
+                        className="form-field font-mono text-sm"
+                        placeholder="e.g. 06AANCK4103G1ZR"
+                        value={companyDraft.gstin ?? ''}
+                        onChange={(e) => setCompanyDraft({ ...companyDraft, gstin: e.target.value })}
+                      />
+                    </div>
                   </div>
                   <div>
                     <label className="mb-1 block text-xs font-semibold">Hero Headline</label>
