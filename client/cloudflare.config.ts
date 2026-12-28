@@ -8,6 +8,8 @@ export default defineConfig({
     entrypoint,
     compatibilityDate: '2026-12-27',
     compatibilityFlags: ['nodejs_compat'],
+    domains: ['klyvantasolutionpvtltd.com', 'www.klyvantasolutionpvtltd.com'],
+    workersDev: true,
     assets: {
       notFoundHandling: 'single-page-application',
       runWorkerFirst: ['/api/*'],
