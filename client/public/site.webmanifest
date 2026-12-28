@@ -1,0 +1,21 @@
+{
+  "name": "Klyvanta Solution Pvt Ltd",
+  "short_name": "Klyvanta",
+  "description": "Complete AC & HVAC Solutions, MES Services, GeM Portal Services, and electrical work.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAFAF8",
+  "theme_color": "#0A2558",
+  "icons": [
+    {
+      "src": "/favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
