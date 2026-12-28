@@ -53,24 +53,34 @@ const QUICK_DELIVERABLES = [
 export function HomePage() {
   const { data } = useSiteData();
   const [activeServiceIdx, setActiveServiceIdx] = useState(0);
+  const [mobileOpenIdx, setMobileOpenIdx] = useState<number | null>(0);
   const [modalService, setModalService] = useState<ServiceItem | null>(null);
   const [activeTestimonial, setActiveTestimonial] = useState(0);
   const serviceItemRefs = useRef<Array<HTMLDivElement | null>>([]);
   const scrollTimerRef = useRef<number | null>(null);
 
   const handleSelectService = (idx: number) => {
-    setActiveServiceIdx(idx);
-    if (typeof window !== 'undefined' && window.innerWidth < 1024) {
+    const isMobile = typeof window !== 'undefined' && window.innerWidth < 1024;
+    if (isMobile) {
       if (scrollTimerRef.current !== null) {
         window.clearTimeout(scrollTimerRef.current);
       }
+      if (mobileOpenIdx === idx) {
+        setMobileOpenIdx(null);
+        return;
+      }
+      setMobileOpenIdx(idx);
+      setActiveServiceIdx(idx);
       scrollTimerRef.current = window.setTimeout(() => {
         const el = serviceItemRefs.current[idx];
         if (el) {
           el.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
       }, 260);
+      return;
     }
+    setActiveServiceIdx(idx);
+    setMobileOpenIdx(idx);
   };
 
   const processRef = useRef<HTMLDivElement>(null);
@@ -158,7 +168,8 @@ export function HomePage() {
             {/* Left Clear Service List (inline accordion preview on mobile/tablet) */}
             <div className="space-y-2 lg:col-span-7">
               {data.services.map((service, idx) => {
-                const isActive = idx === activeServiceIdx;
+                const isDesktopActive = idx === activeServiceIdx;
+                const isMobileOpen = idx === mobileOpenIdx;
                 return (
                   <div
                     key={service.slug}
@@ -166,14 +177,18 @@ export function HomePage() {
                       serviceItemRefs.current[idx] = el;
                     }}
                     className={`scroll-mt-24 overflow-hidden rounded-xl border transition ${
-                      isActive
+                      isMobileOpen
                         ? 'border-[#1E4D6B]/35 bg-white shadow-sm'
                         : 'border-transparent bg-transparent hover:bg-white/70'
+                    } ${
+                      isDesktopActive
+                        ? 'lg:border-[#1E4D6B]/35 lg:bg-white lg:shadow-sm'
+                        : 'lg:border-transparent lg:bg-transparent lg:hover:bg-white/70'
                     }`}
                   >
                     <button
                       type="button"
-                      aria-expanded={isActive}
+                      aria-expanded={isMobileOpen}
                       onMouseEnter={() => {
                         if (window.innerWidth >= 1024) setActiveServiceIdx(idx);
                       }}
@@ -183,9 +198,13 @@ export function HomePage() {
                       <div className="flex items-start gap-3.5">
                         <span
                           className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition ${
-                            isActive
+                            isMobileOpen
                               ? 'bg-[#E5481E] text-white'
                               : 'bg-[#EBF2F7] text-[#1E4D6B]'
+                          } ${
+                            isDesktopActive
+                              ? 'lg:bg-[#E5481E] lg:text-white'
+                              : 'lg:bg-[#EBF2F7] lg:text-[#1E4D6B]'
                           }`}
                         >
                           <DynamicIcon name={service.iconName} className="h-4.5 w-4.5" />
@@ -198,17 +217,19 @@ export function HomePage() {
                         </div>
                       </div>
                       <ArrowRight
-                        className={`mt-2 h-4 w-4 shrink-0 transition ${
-                          isActive
-                            ? 'rotate-90 text-[#E5481E] lg:rotate-0 lg:translate-x-1'
-                            : 'text-[#9A9EA7]'
+                        className={`mt-2 h-4 w-4 shrink-0 transition-transform duration-200 ${
+                          isMobileOpen ? '-rotate-90 text-[#E5481E]' : 'text-[#9A9EA7]'
+                        } ${
+                          isDesktopActive
+                            ? 'lg:rotate-0 lg:translate-x-1 lg:text-[#E5481E]'
+                            : 'lg:rotate-0 lg:translate-x-0 lg:text-[#9A9EA7]'
                         }`}
                       />
                     </button>
 
                     {/* Mobile / Tablet Inline Preview (shows right inside the tapped service) */}
                     <AnimatePresence initial={false}>
-                      {isActive && (
+                      {isMobileOpen && (
                         <motion.div
                           key={`${service.slug}-mobile-preview`}
                           initial={{ height: 0, opacity: 0 }}
