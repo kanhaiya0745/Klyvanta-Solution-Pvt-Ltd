@@ -1,6 +1,6 @@
 import { ArrowRight, Briefcase, CheckCircle2, Mail, MapPin } from 'lucide-react';
 import { useState } from 'react';
-import { ApplicationModal } from '../components/ApplicationModal';
+import { ApplicationModal, JobApplicationForm } from '../components/ApplicationModal';
 import { ArchitecturalReveal } from '../components/MotionPrimitives';
 import { PageHero } from '../components/PageHero';
 import { useSiteData } from '../context/SiteDataContext';
@@ -109,6 +109,19 @@ export function CareersPage() {
                   )}
                 </ArchitecturalReveal>
               ))}
+            </div>
+          </div>
+
+          {/* Dedicated On-Page Job Application Form */}
+          <div id="apply" className="mt-14 scroll-mt-24 rounded-2xl border border-[#E5E5E0] bg-white p-6 shadow-sm sm:p-8">
+            <h2 className="font-display text-2xl font-bold text-[#181A1F] sm:text-3xl">
+              Apply Online Now
+            </h2>
+            <p className="mt-2 text-sm text-[#52555E]">
+              Fill out the form below with your Resume / CV link. Your application goes straight to our hiring team at {data.company.email}.
+            </p>
+            <div className="mt-6">
+              <JobApplicationForm />
             </div>
           </div>
 

@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { ConsultancyBanner } from '../components/ConsultancyBanner';
 import { FaqAccordion } from '../components/FaqAccordion';
 import { HeroSlider } from '../components/HeroSlider';
 import {
@@ -491,6 +492,8 @@ export function HomePage() {
           </div>
         </div>
       </section>
+
+      <ConsultancyBanner />
 
       {/* Frequently Asked Questions & Quote Form */}
       <section className="bg-[#FAFAF8] py-18 lg:py-22">

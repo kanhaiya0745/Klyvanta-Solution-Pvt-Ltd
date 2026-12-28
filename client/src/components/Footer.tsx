@@ -49,6 +49,17 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
+              <li className="pt-1.5">
+                <a
+                  href="https://klyvantaconsultancy.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-medium text-[#DFC06E] transition hover:text-white"
+                >
+                  Tax &amp; Legal (Consultancy)
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+              </li>
             </ul>
           </div>
 
@@ -124,7 +135,7 @@ export function Footer() {
               to="/admin"
               className="inline-flex items-center gap-1 text-white/65 transition hover:text-[#E5481E]"
             >
-              Staff Portal
+              Admin Panel
               <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
           </div>

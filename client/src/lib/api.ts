@@ -71,15 +71,23 @@ export interface SubmitEnquiryInput {
   website?: string;
 }
 
+export interface SubmitEnquiryResponse {
+  id: number;
+  message: string;
+  emailStatus?: string;
+  whatsappStatus?: string;
+  whatsappShareUrl?: string;
+}
+
 export async function submitQuoteEnquiry(
   payload: SubmitEnquiryInput,
-): Promise<{ id: number; message: string }> {
+): Promise<SubmitEnquiryResponse> {
   const res = await fetch(`${API_BASE}/enquiries`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
     body: JSON.stringify(payload),
   });
-  return parseJsonOrThrow<{ id: number; message: string }>(res);
+  return parseJsonOrThrow<SubmitEnquiryResponse>(res);
 }
 
 export interface SubmitApplicationInput {
@@ -88,19 +96,27 @@ export interface SubmitApplicationInput {
   applicantName: string;
   phone: string;
   email: string;
-  experienceSummary: string;
+  resumeUrl: string;
+  experienceSummary?: string;
   website?: string;
+}
+
+export interface SubmitApplicationResponse {
+  id: number;
+  message: string;
+  emailStatus?: string;
+  whatsappShareUrl?: string;
 }
 
 export async function submitCareerApplication(
   payload: SubmitApplicationInput,
-): Promise<{ id: number; message: string }> {
+): Promise<SubmitApplicationResponse> {
   const res = await fetch(`${API_BASE}/applications`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
     body: JSON.stringify(payload),
   });
-  return parseJsonOrThrow<{ id: number; message: string }>(res);
+  return parseJsonOrThrow<SubmitApplicationResponse>(res);
 }
 
 function authHeaders(token?: string): Record<string, string> {
@@ -111,7 +127,39 @@ function authHeaders(token?: string): Record<string, string> {
   return headers;
 }
 
-export async function fetchEnquiries(token?: string, status?: string): Promise<QuoteEnquiryRecord[]> {
+export async function adminLogin(
+  email: string,
+  password: string,
+): Promise<{ token: string; email: string; expiresInSeconds: number }> {
+  const res = await fetch(`${API_BASE}/admin/login`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({ email, password }),
+  });
+  return parseJsonOrThrow<{ token: string; email: string; expiresInSeconds: number }>(res);
+}
+
+export async function checkAdminSession(token: string): Promise<{ authenticated: boolean; email: string }> {
+  const res = await fetch(`${API_BASE}/admin/me`, {
+    headers: authHeaders(token),
+  });
+  return parseJsonOrThrow<{ authenticated: boolean; email: string }>(res);
+}
+
+export async function saveCmsSection(
+  sectionKey: string,
+  value: unknown,
+  token: string,
+): Promise<{ ok: boolean; key: string }> {
+  const res = await fetch(`${API_BASE}/admin/content/${encodeURIComponent(sectionKey)}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json', ...authHeaders(token) },
+    body: JSON.stringify({ value }),
+  });
+  return parseJsonOrThrow<{ ok: boolean; key: string }>(res);
+}
+
+export async function fetchEnquiries(token: string, status?: string): Promise<QuoteEnquiryRecord[]> {
   const query = status ? `?status=${encodeURIComponent(status)}` : '';
   const res = await fetch(`${API_BASE}/enquiries${query}`, {
     headers: authHeaders(token),
@@ -123,7 +171,7 @@ export async function fetchEnquiries(token?: string, status?: string): Promise<Q
 export async function updateEnquiryStatus(
   id: number,
   status: QuoteEnquiryRecord['status'],
-  token?: string,
+  token: string,
 ): Promise<void> {
   const res = await fetch(`${API_BASE}/enquiries/${id}/status`, {
     method: 'PATCH',
@@ -133,7 +181,15 @@ export async function updateEnquiryStatus(
   await parseJsonOrThrow(res);
 }
 
-export async function fetchApplications(token?: string): Promise<CareerApplicationRecord[]> {
+export async function deleteEnquiry(id: number, token: string): Promise<void> {
+  const res = await fetch(`${API_BASE}/enquiries/${id}`, {
+    method: 'DELETE',
+    headers: authHeaders(token),
+  });
+  await parseJsonOrThrow(res);
+}
+
+export async function fetchApplications(token: string): Promise<CareerApplicationRecord[]> {
   const res = await fetch(`${API_BASE}/applications`, {
     headers: authHeaders(token),
   });
@@ -144,12 +200,20 @@ export async function fetchApplications(token?: string): Promise<CareerApplicati
 export async function updateApplicationStatus(
   id: number,
   status: CareerApplicationRecord['status'],
-  token?: string,
+  token: string,
 ): Promise<void> {
   const res = await fetch(`${API_BASE}/applications/${id}/status`, {
     method: 'PATCH',
     headers: { 'Content-Type': 'application/json', ...authHeaders(token) },
     body: JSON.stringify({ status }),
+  });
+  await parseJsonOrThrow(res);
+}
+
+export async function deleteApplication(id: number, token: string): Promise<void> {
+  const res = await fetch(`${API_BASE}/applications/${id}`, {
+    method: 'DELETE',
+    headers: authHeaders(token),
   });
   await parseJsonOrThrow(res);
 }

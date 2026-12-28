@@ -19,11 +19,14 @@ const createApplicationSchema = z.object({
       'Enter a valid Indian mobile number (10 digits starting with 6-9, optionally with +91).',
     ),
   email: z.string().trim().email('Please enter a valid email address.').max(160),
-  experienceSummary: z
+  resumeUrl: z
     .string()
     .trim()
-    .min(15, 'Please share a brief summary of your experience (at least 15 characters).')
-    .max(3000),
+    .url('Please provide a valid Resume / CV link (starting with https://).')
+    .refine((u) => u.startsWith('https://') || u.startsWith('http://'), {
+      message: 'Resume / CV link must start with https:// or http://',
+    }),
+  experienceSummary: z.string().trim().max(3000).optional().default(''),
   website: z.string().optional(),
 });
 
@@ -47,7 +50,7 @@ applicationRouter.post('/', async (req, res, next) => {
       return;
     }
 
-    const { jobSlug, roleTitle, applicantName, phone, email, experienceSummary } = parsed.data;
+    const { jobSlug, roleTitle, applicantName, phone, email, resumeUrl, experienceSummary } = parsed.data;
 
     let jobOpeningId: number | null = null;
     if (jobSlug) {
@@ -62,14 +65,15 @@ applicationRouter.post('/', async (req, res, next) => {
 
     const [result] = await pool.execute<ResultSetHeader>(
       `INSERT INTO career_applications
-         (job_opening_id, role_title, applicant_name, phone, email, experience_summary)
-       VALUES (?, ?, ?, ?, ?, ?)`,
-      [jobOpeningId, roleTitle, applicantName, phone, email, experienceSummary],
+         (job_opening_id, role_title, applicant_name, phone, email, resume_url, experience_summary)
+       VALUES (?, ?, ?, ?, ?, ?, ?)`,
+      [jobOpeningId, roleTitle, applicantName, phone, email, resumeUrl, experienceSummary],
     );
 
     res.status(201).json({
       id: result.insertId,
-      message: 'Your application has been submitted successfully. Our team will review and reach out.',
+      message: 'Your application has been submitted successfully. Our team will review your CV and reach out.',
+      emailStatus: 'not_configured',
     });
   } catch (err) {
     next(err);
@@ -81,7 +85,8 @@ applicationRouter.get('/', requireAdminToken, async (_req, res, next) => {
     const [rows] = await pool.query<RowDataPacket[]>(
       `SELECT id, job_opening_id AS jobOpeningId, role_title AS roleTitle,
               applicant_name AS applicantName, phone, email,
-              experience_summary AS experienceSummary, status,
+              resume_url AS resumeUrl, experience_summary AS experienceSummary,
+              status, email_status AS emailStatus,
               created_at AS createdAt, updated_at AS updatedAt
        FROM career_applications
        ORDER BY created_at DESC

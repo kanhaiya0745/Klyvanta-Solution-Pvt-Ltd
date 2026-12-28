@@ -140,6 +140,15 @@ export function Navbar() {
                   <ArrowRight className="h-4 w-4 opacity-50" />
                 </NavLink>
               ))}
+              <a
+                href="https://klyvantaconsultancy.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between py-4 font-display text-lg font-semibold text-[#1E4D6B] transition hover:text-[#E5481E]"
+              >
+                <span>Tax &amp; Legal (Klyvanta Consultancy)</span>
+                <ArrowRight className="h-4 w-4 opacity-70" />
+              </a>
             </nav>
 
             <div className="space-y-4 pt-6">

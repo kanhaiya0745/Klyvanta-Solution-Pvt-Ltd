@@ -165,6 +165,8 @@ CREATE TABLE IF NOT EXISTS quote_enquiries (
   message TEXT NOT NULL,
   source_page VARCHAR(80) NOT NULL DEFAULT 'contact',
   status ENUM('new', 'contacted', 'quoted', 'closed') NOT NULL DEFAULT 'new',
+  email_status VARCHAR(32) NOT NULL DEFAULT 'not_configured',
+  whatsapp_status VARCHAR(32) NOT NULL DEFAULT 'not_configured',
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   INDEX idx_quote_enquiries_status (status),
@@ -178,8 +180,10 @@ CREATE TABLE IF NOT EXISTS career_applications (
   applicant_name VARCHAR(120) NOT NULL,
   phone VARCHAR(20) NOT NULL,
   email VARCHAR(160) NOT NULL,
+  resume_url VARCHAR(500) NULL,
   experience_summary TEXT NOT NULL,
   status ENUM('received', 'shortlisted', 'interviewing', 'closed') NOT NULL DEFAULT 'received',
+  email_status VARCHAR(32) NOT NULL DEFAULT 'not_configured',
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   INDEX idx_career_apps_status (status),
@@ -187,4 +191,10 @@ CREATE TABLE IF NOT EXISTS career_applications (
   CONSTRAINT fk_career_apps_job
     FOREIGN KEY (job_opening_id) REFERENCES job_openings(id)
     ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS site_content (
+  content_key VARCHAR(80) NOT NULL PRIMARY KEY,
+  value_json JSON NOT NULL,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

@@ -1,4 +1,4 @@
-import { AlertCircle, ArrowRight, CheckCircle2, Loader2 } from 'lucide-react';
+import { AlertCircle, ArrowRight, CheckCircle2, Loader2, Mail, MessageCircle } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
 import { useSiteData } from '../context/SiteDataContext';
 import { ApiError, submitQuoteEnquiry } from '../lib/api';
@@ -27,7 +27,11 @@ export function QuoteForm({
   const [submitting, setSubmitting] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [serverError, setServerError] = useState<string | null>(null);
-  const [successMsg, setSuccessMsg] = useState<string | null>(null);
+  const [successInfo, setSuccessInfo] = useState<{
+    message: string;
+    emailStatus?: string;
+    whatsappShareUrl?: string;
+  } | null>(null);
 
   useEffect(() => {
     if (defaultService && data.quoteServiceOptions.includes(defaultService)) {
@@ -37,7 +41,7 @@ export function QuoteForm({
 
   const validate = () => {
     const errors: Record<string, string> = {};
-    if (fullName.trim().length < 2) errors.fullName = 'Please enter your full name.';
+    if (fullName.trim().length < 2) errors.fullName = 'Please enter your name.';
     if (!INDIAN_PHONE_REGEX.test(phone.trim())) {
       errors.phone =
         'Enter a valid Indian mobile number (10 digits starting with 6-9, optionally with +91).';
@@ -47,7 +51,7 @@ export function QuoteForm({
     }
     if (!serviceRequired) errors.serviceRequired = 'Please select a service.';
     if (message.trim().length < 10) {
-      errors.message = 'Please enter your project details (at least 10 characters).';
+      errors.message = 'Please enter your enquiry description (at least 10 characters).';
     }
     return errors;
   };
@@ -55,7 +59,7 @@ export function QuoteForm({
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setServerError(null);
-    setSuccessMsg(null);
+    setSuccessInfo(null);
 
     const errors = validate();
     setFieldErrors(errors);
@@ -72,7 +76,11 @@ export function QuoteForm({
         sourcePage,
         website,
       });
-      setSuccessMsg(res.message);
+      setSuccessInfo({
+        message: res.message,
+        emailStatus: res.emailStatus,
+        whatsappShareUrl: res.whatsappShareUrl,
+      });
       setFullName('');
       setPhone('');
       setEmail('');
@@ -125,16 +133,46 @@ export function QuoteForm({
         Request a Free Quote &amp; Site Visit
       </h2>
       <p className="mt-2 text-sm text-[#52555E]">
-        Tell us a little about your project. Our team will get back to you with the right next steps.
+        Submit your details below. Every enquiry is recorded directly for our team at{' '}
+        <span className="font-medium text-[#181A1F]">{data.company.email}</span>.
       </p>
 
-      {successMsg && (
+      {successInfo && (
         <div
           role="status"
-          className="mt-5 flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-950"
+          className="mt-5 space-y-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-950"
         >
-          <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" />
-          <span>{successMsg}</span>
+          <div className="flex items-start gap-2.5">
+            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" />
+            <div>
+              <p className="font-medium">{successInfo.message}</p>
+              {successInfo.emailStatus === 'sent' && (
+                <p className="mt-1 text-xs text-emerald-800">
+                  Email alert sent to {data.company.email}.
+                </p>
+              )}
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-2 pl-7">
+            {successInfo.whatsappShareUrl && (
+              <a
+                href={successInfo.whatsappShareUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#1E8E3E] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#177030]"
+              >
+                <MessageCircle className="h-3.5 w-3.5" />
+                Send Instant WhatsApp Alert
+              </a>
+            )}
+            <a
+              href={`mailto:${data.company.email}?subject=${encodeURIComponent('New HVAC Enquiry')}`}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-300 bg-white px-3.5 py-2 text-xs font-semibold text-emerald-900 transition hover:bg-emerald-100"
+            >
+              <Mail className="h-3.5 w-3.5" />
+              Email Directly
+            </a>
+          </div>
         </div>
       )}
 
@@ -151,12 +189,12 @@ export function QuoteForm({
       <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor={`name-${sourcePage}`} className="mb-1.5 block text-sm font-medium text-[#181A1F]">
-            Full Name *
+            Customer Name *
           </label>
           <input
             id={`name-${sourcePage}`}
             type="text"
-            placeholder="Your name"
+            placeholder="Your full name"
             maxLength={120}
             value={fullName}
             onChange={(e) => {
@@ -174,7 +212,7 @@ export function QuoteForm({
 
         <div>
           <label htmlFor={`phone-${sourcePage}`} className="mb-1.5 block text-sm font-medium text-[#181A1F]">
-            Phone Number *
+            Mobile Number *
           </label>
           <input
             id={`phone-${sourcePage}`}
@@ -197,7 +235,7 @@ export function QuoteForm({
 
         <div>
           <label htmlFor={`email-${sourcePage}`} className="mb-1.5 block text-sm font-medium text-[#181A1F]">
-            Email Address (Optional)
+            Email Address
           </label>
           <input
             id={`email-${sourcePage}`}
@@ -219,7 +257,7 @@ export function QuoteForm({
 
         <div>
           <label htmlFor={`service-${sourcePage}`} className="mb-1.5 block text-sm font-medium text-[#181A1F]">
-            What do you need? *
+            Service Required *
           </label>
           <select
             id={`service-${sourcePage}`}
@@ -250,13 +288,13 @@ export function QuoteForm({
 
       <div className="mt-4">
         <label htmlFor={`message-${sourcePage}`} className="mb-1.5 block text-sm font-medium text-[#181A1F]">
-          Tell us about your project *
+          Enquiry Description *
         </label>
         <textarea
           id={`message-${sourcePage}`}
           rows={compact ? 3 : 4}
           maxLength={3000}
-          placeholder="Example: Need 2 split ACs installed in my home or a VRF quote for our office"
+          placeholder="Describe your space, AC type, MES/GeM work, or maintenance requirement"
           value={message}
           onChange={(e) => {
             setMessage(e.target.value);

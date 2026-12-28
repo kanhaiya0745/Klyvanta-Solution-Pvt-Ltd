@@ -104,7 +104,7 @@ export interface JobOpeningItem {
 }
 
 export interface SiteDataPayload {
-  source: 'mysql' | 'snapshot';
+  source: 'mysql' | 'd1' | 'snapshot';
   company: CompanyProfile;
   pillars: CompanyPillar[];
   services: ServiceItem[];
@@ -127,6 +127,9 @@ export interface HealthResponse {
   status: string;
   service: string;
   adminAuthEnabled: boolean;
+  emailNotificationsConfigured?: boolean;
+  whatsappNotificationsConfigured?: boolean;
+  notificationEmail?: string;
   db: {
     connected: boolean;
     database: string;
@@ -145,19 +148,23 @@ export interface QuoteEnquiryRecord {
   message: string;
   sourcePage: string;
   status: 'new' | 'contacted' | 'quoted' | 'closed';
+  emailStatus?: string;
+  whatsappStatus?: string;
   createdAt: string;
   updatedAt: string;
 }
 
 export interface CareerApplicationRecord {
   id: number;
-  jobOpeningId: number | null;
+  jobOpeningId: number | string | null;
   roleTitle: string;
   applicantName: string;
   phone: string;
   email: string;
+  resumeUrl: string | null;
   experienceSummary: string;
   status: 'received' | 'shortlisted' | 'interviewing' | 'closed';
+  emailStatus?: string;
   createdAt: string;
   updatedAt: string;
 }

@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { ConsultancyBanner } from '../components/ConsultancyBanner';
 import { FaqAccordion } from '../components/FaqAccordion';
 import { ArchitecturalReveal, LOUVER_EASE } from '../components/MotionPrimitives';
 import { PageHero } from '../components/PageHero';
@@ -164,6 +165,8 @@ export function ServicesPage() {
           </div>
         </div>
       </section>
+
+      <ConsultancyBanner />
 
       <section id="faq" className="scroll-mt-24 bg-white py-18">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
