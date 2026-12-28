@@ -1366,7 +1366,7 @@ export function AdminPage() {
               <div className="rounded-2xl border border-[#E5E5E0] bg-white p-6 space-y-3">
                 <h2 className="font-display text-lg font-bold text-[#181A1F]">Group Website Link</h2>
                 <p className="text-sm text-[#52555E]">
-                  Connected to sister concern <strong>Klyvanta Consultancy</strong> for Taxation, Legal &amp; Compliance services.
+                  Connected to associate consultancy <strong>Klyvanta Consultancy</strong> for Taxation, Legal &amp; Compliance services.
                 </p>
                 <a
                   href="https://klyvantaconsultancy.com/"

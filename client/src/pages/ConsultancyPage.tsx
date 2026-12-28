@@ -74,7 +74,7 @@ export function ConsultancyPage() {
   return (
     <>
       <PageHero
-        eyebrow="Klyvanta Group · Sister Concern"
+        eyebrow="Klyvanta Group · Tax & Legal"
         title="Tax & Legal Consultancy"
         subtitle="Complete Taxation, Accounting & Legal Solutions Under One Roof across India — provided by Klyvanta Tax & Legal Consultancy."
         breadcrumb="Tax & Legal Consultancy"
@@ -92,7 +92,7 @@ export function ConsultancyPage() {
               </h2>
               <p className="mt-4 text-base leading-relaxed text-[#52555E]">
                 <strong className="text-[#181A1F]">Klyvanta Consultancy</strong> (Klyvanta Tax
-                &amp; Legal Consultancy) is our sister concern dedicated to helping businesses and
+                &amp; Legal Consultancy) is our associate consultancy dedicated to helping businesses and
                 individuals keep their contracts, GST filings, financial statements, and legal
                 matters aligned across India — from new GST registrations and monthly returns to
                 drafting replies to notices and court representation.

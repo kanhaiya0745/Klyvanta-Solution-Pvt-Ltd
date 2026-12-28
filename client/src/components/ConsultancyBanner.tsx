@@ -34,7 +34,7 @@ export function ConsultancyBanner() {
               Need Taxation, Legal or Compliance Services?
             </h2>
             <p className="mt-3 text-base leading-relaxed text-white/75">
-              Visit our sister concern, <strong className="text-white">Klyvanta Consultancy</strong>{' '}
+              Visit our associate consultancy, <strong className="text-white">Klyvanta Consultancy</strong>{' '}
               (Klyvanta Tax &amp; Legal Consultancy), for complete taxation, accounting, and legal
               solutions across India.
             </p>
