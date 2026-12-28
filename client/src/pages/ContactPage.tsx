@@ -138,7 +138,10 @@ export function ContactPage() {
               </div>
             </div>
 
-            {(data.company.cin?.trim() || data.company.gstin?.trim()) && (
+            {(data.company.cin?.trim() ||
+              data.company.gstin?.trim() ||
+              data.company.pan?.trim() ||
+              data.company.tan?.trim()) && (
               <div className="rounded-2xl border border-[#E5E5E0] bg-white p-5">
                 <div className="flex items-start gap-3.5">
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EBF2F7] text-[#1E4D6B]">
@@ -158,6 +161,12 @@ export function ContactPage() {
                     )}
                     {data.company.gstin?.trim() && (
                       <RegistrationIdRow label="GSTIN" value={data.company.gstin} />
+                    )}
+                    {data.company.pan?.trim() && (
+                      <RegistrationIdRow label="PAN" value={data.company.pan} />
+                    )}
+                    {data.company.tan?.trim() && (
+                      <RegistrationIdRow label="TAN" value={data.company.tan} />
                     )}
                   </div>
                 </div>

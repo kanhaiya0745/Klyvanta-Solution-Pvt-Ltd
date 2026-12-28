@@ -117,7 +117,10 @@ export function Footer() {
           </div>
         </div>
 
-        {(data.company.cin?.trim() || data.company.gstin?.trim()) && (
+        {(data.company.cin?.trim() ||
+          data.company.gstin?.trim() ||
+          data.company.pan?.trim() ||
+          data.company.tan?.trim()) && (
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-white/12 py-4 text-xs text-white/70">
             <span className="font-semibold text-white/90">{data.company.legalName}</span>
             {data.company.cin?.trim() && (
@@ -133,6 +136,22 @@ export function Footer() {
                 <span className="text-white/50">GSTIN:</span>
                 <span className="font-mono tracking-wide text-white/90 tabular-nums">
                   {data.company.gstin}
+                </span>
+              </span>
+            )}
+            {data.company.pan?.trim() && (
+              <span className="inline-flex items-center gap-1.5">
+                <span className="text-white/50">PAN:</span>
+                <span className="font-mono tracking-wide text-white/90 tabular-nums">
+                  {data.company.pan}
+                </span>
+              </span>
+            )}
+            {data.company.tan?.trim() && (
+              <span className="inline-flex items-center gap-1.5">
+                <span className="text-white/50">TAN:</span>
+                <span className="font-mono tracking-wide text-white/90 tabular-nums">
+                  {data.company.tan}
                 </span>
               </span>
             )}

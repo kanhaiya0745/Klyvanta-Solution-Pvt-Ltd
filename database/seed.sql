@@ -4,7 +4,7 @@
 USE klyvanta_hvac;
 
 INSERT INTO company_profile (
-  id, name, legal_name, tagline, motto, registration_note, cin, gstin,
+  id, name, legal_name, tagline, motto, registration_note, cin, gstin, pan, tan,
   hero_heading, hero_subheading,
   about_heading, about_paragraph_1, about_paragraph_2,
   footer_summary, address, email, working_hours, whatsapp_url
@@ -17,6 +17,8 @@ INSERT INTO company_profile (
   'Registered company (MCA approved)',
   'U43229HR2026PTC152825',
   '06AANCK4103G1ZR',
+  'AANCK4103G',
+  'RTKK14957F',
   'Complete cooling solutions, designed and installed right.',
   'From a single split AC to VRF and chiller plants, Klyvanta Solution handles design, supply, installation, electrical work and after-sales service under one roof.',
   'Comfort engineered by people who care about the details',
@@ -35,6 +37,8 @@ INSERT INTO company_profile (
   registration_note = VALUES(registration_note),
   cin = VALUES(cin),
   gstin = VALUES(gstin),
+  pan = VALUES(pan),
+  tan = VALUES(tan),
   hero_heading = VALUES(hero_heading),
   hero_subheading = VALUES(hero_subheading),
   about_heading = VALUES(about_heading),

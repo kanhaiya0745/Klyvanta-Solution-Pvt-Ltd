@@ -12,6 +12,8 @@ export interface CompanyProfile {
   registrationNote: string;
   cin?: string;
   gstin?: string;
+  pan?: string;
+  tan?: string;
   heroHeading: string;
   heroSubheading: string;
   aboutHeading: string;

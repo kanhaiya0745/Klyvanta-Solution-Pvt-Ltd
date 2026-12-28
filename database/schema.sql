@@ -16,6 +16,8 @@ CREATE TABLE IF NOT EXISTS company_profile (
   registration_note VARCHAR(255) NOT NULL,
   cin VARCHAR(30) NULL,
   gstin VARCHAR(20) NULL,
+  pan VARCHAR(20) NULL,
+  tan VARCHAR(20) NULL,
   hero_heading VARCHAR(255) NOT NULL,
   hero_subheading TEXT NOT NULL,
   about_heading VARCHAR(255) NOT NULL,

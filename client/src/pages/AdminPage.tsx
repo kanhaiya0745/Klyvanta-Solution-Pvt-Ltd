@@ -942,6 +942,24 @@ export function AdminPage() {
                         onChange={(e) => setCompanyDraft({ ...companyDraft, gstin: e.target.value })}
                       />
                     </div>
+                    <div>
+                      <label className="mb-1 block text-xs font-semibold">PAN (Permanent Account Number)</label>
+                      <input
+                        className="form-field font-mono text-sm"
+                        placeholder="e.g. AANCK4103G"
+                        value={companyDraft.pan ?? ''}
+                        onChange={(e) => setCompanyDraft({ ...companyDraft, pan: e.target.value })}
+                      />
+                    </div>
+                    <div>
+                      <label className="mb-1 block text-xs font-semibold">TAN (Tax Deduction Account Number)</label>
+                      <input
+                        className="form-field font-mono text-sm"
+                        placeholder="e.g. RTKK14957F"
+                        value={companyDraft.tan ?? ''}
+                        onChange={(e) => setCompanyDraft({ ...companyDraft, tan: e.target.value })}
+                      />
+                    </div>
                   </div>
                   <div>
                     <label className="mb-1 block text-xs font-semibold">Hero Headline</label>

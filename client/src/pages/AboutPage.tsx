@@ -31,7 +31,10 @@ export function AboutPage() {
             <p className="mt-6 font-display text-lg font-semibold italic text-[#E5481E]">
               {data.company.motto}
             </p>
-            {(data.company.cin?.trim() || data.company.gstin?.trim()) && (
+            {(data.company.cin?.trim() ||
+              data.company.gstin?.trim() ||
+              data.company.pan?.trim() ||
+              data.company.tan?.trim()) && (
               <dl className="mt-8 grid grid-cols-1 gap-4 rounded-2xl border border-[#E5E5E0] bg-[#FAFAF8] p-5 sm:grid-cols-2">
                 {data.company.cin?.trim() && (
                   <div>
@@ -50,6 +53,26 @@ export function AboutPage() {
                     </dt>
                     <dd className="mt-1 font-mono text-sm font-semibold tracking-wide text-[#181A1F] tabular-nums">
                       {data.company.gstin}
+                    </dd>
+                  </div>
+                )}
+                {data.company.pan?.trim() && (
+                  <div>
+                    <dt className="text-xs font-semibold uppercase tracking-wider text-[#6B6F79]">
+                      Permanent Account Number (PAN)
+                    </dt>
+                    <dd className="mt-1 font-mono text-sm font-semibold tracking-wide text-[#181A1F] tabular-nums">
+                      {data.company.pan}
+                    </dd>
+                  </div>
+                )}
+                {data.company.tan?.trim() && (
+                  <div>
+                    <dt className="text-xs font-semibold uppercase tracking-wider text-[#6B6F79]">
+                      Tax Deduction Account Number (TAN)
+                    </dt>
+                    <dd className="mt-1 font-mono text-sm font-semibold tracking-wide text-[#181A1F] tabular-nums">
+                      {data.company.tan}
                     </dd>
                   </div>
                 )}
