@@ -62,6 +62,10 @@
     color: #0A2558 !important;
     -webkit-text-fill-color: #0A2558 !important;
   }
+  .consultancy-cta-btn::after,
+  .consultancy-live-dot {
+    animation: none !important;
+  }
 }
 
 /* Smooth periodic sheen across "Solution" in the navbar logo */
@@ -89,6 +93,57 @@
   color: transparent;
   -webkit-text-fill-color: transparent;
   animation: klyvanta-logo-shimmer 5.2s ease-in-out infinite;
+}
+
+/* Attention-grabbing gold sheen sweep for Tax & Legal Consultancy navbar button */
+@keyframes klyvanta-consultancy-sheen {
+  0%, 58% {
+    transform: translateX(-130%) skewX(-20deg);
+  }
+  86%, 100% {
+    transform: translateX(260%) skewX(-20deg);
+  }
+}
+
+@keyframes klyvanta-consultancy-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+.consultancy-cta-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow:
+    0 2px 10px rgba(11, 29, 53, 0.18),
+    0 0 0 1px rgba(201, 162, 75, 0.55);
+}
+
+.consultancy-cta-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(223, 192, 110, 0.38),
+    transparent
+  );
+  transform: translateX(-130%) skewX(-20deg);
+  animation: klyvanta-consultancy-sheen 4.4s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.consultancy-live-dot {
+  animation: klyvanta-consultancy-pulse 2.2s ease-out infinite;
 }
 
 .surface-hairline-grid {

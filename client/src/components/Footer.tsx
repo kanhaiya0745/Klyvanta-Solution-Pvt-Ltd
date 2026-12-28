@@ -1,4 +1,4 @@
-import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowUpRight, Mail, MapPin, Phone, Scale } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useSiteData } from '../context/SiteDataContext';
 import { KlyvantaLogo } from './KlyvantaLogo';
@@ -10,10 +10,10 @@ const FOOTER_LINKS = [
   { to: '/strength', label: 'How We Work' },
   { to: '/about#team', label: 'Directors' },
   { to: '/projects', label: 'Projects' },
-  { to: '/csr', label: 'CSR' },
   { to: '/services#faq', label: 'FAQ' },
   { to: '/contact', label: 'Contact' },
   { to: '/careers', label: 'Careers' },
+  { to: '/csr', label: 'CSR' },
 ];
 
 export function Footer() {
@@ -41,25 +41,37 @@ export function Footer() {
             <ul className="mt-4 space-y-2.5 text-sm">
               {FOOTER_LINKS.map((item) => (
                 <li key={item.label}>
-                  <Link
-                    to={item.to}
-                    className="text-white/70 transition hover:text-[#E5481E]"
-                  >
-                    {item.label}
-                  </Link>
+                  {item.label === 'Projects' ? (
+                    <>
+                      <Link
+                        to={item.to}
+                        className="text-white/70 transition hover:text-[#E5481E]"
+                      >
+                        {item.label}
+                      </Link>
+                      <div className="pt-2.5">
+                        <a
+                          href="https://klyvantaconsultancy.com/"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-[#C9A24B]/55 bg-[#C9A24B]/15 px-2.5 py-1.5 text-xs font-semibold leading-tight text-[#F2D57E] transition hover:border-[#DFC06E] hover:bg-[#C9A24B]/25 hover:text-white"
+                        >
+                          <Scale className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                          <span>Tax &amp; Legal Consultancy</span>
+                          <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                        </a>
+                      </div>
+                    </>
+                  ) : (
+                    <Link
+                      to={item.to}
+                      className="text-white/70 transition hover:text-[#E5481E]"
+                    >
+                      {item.label}
+                    </Link>
+                  )}
                 </li>
               ))}
-              <li className="pt-1.5">
-                <a
-                  href="https://klyvantaconsultancy.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-medium text-[#DFC06E] transition hover:text-white"
-                >
-                  Tax &amp; Legal (Consultancy)
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
-              </li>
             </ul>
           </div>
 
