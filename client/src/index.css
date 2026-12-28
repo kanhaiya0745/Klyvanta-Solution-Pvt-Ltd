@@ -56,6 +56,39 @@
   .marquee-track {
     animation: none;
   }
+  .logo-shimmer {
+    animation: none !important;
+    background: none !important;
+    color: #0A2558 !important;
+    -webkit-text-fill-color: #0A2558 !important;
+  }
+}
+
+/* Smooth periodic sheen across "Solution" in the navbar logo */
+@keyframes klyvanta-logo-shimmer {
+  0%, 62% {
+    background-position: 140% 50%;
+  }
+  88%, 100% {
+    background-position: -40% 50%;
+  }
+}
+
+.logo-shimmer {
+  background-image: linear-gradient(
+    110deg,
+    #0A2558 0%,
+    #0A2558 38%,
+    #F26A1B 50%,
+    #0A2558 62%,
+    #0A2558 100%
+  );
+  background-size: 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: klyvanta-logo-shimmer 5.2s ease-in-out infinite;
 }
 
 .surface-hairline-grid {
